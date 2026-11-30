@@ -1,26 +1,28 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>FocusTeach（フォーカステック）</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
   <style>
     body {
       font-family: 'Inter', 'Noto Sans JP', sans-serif;
-      background-color: #f8fafc;
+      background-color: #f4f7f7;
       color: #1e293b;
       -webkit-tap-highlight-color: transparent;
     }
-    /* スクロールバーの調整 */
+    /* スクロールバーの視認性調整 */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
-    /* モバイル下部ナビ用の余白 */
+    /* iPhone下部のセーフエリア対応 */
     .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
-    .active-nav-pc { background-color: #eff6ff; color: #1d4ed8; font-weight: 700; }
-    .active-nav-sp { color: #2563eb; font-weight: 700; }
+    .nav-active-pc { background-color: #f0fdfa; color: #0f766e; font-weight: 700; border-left: 4px solid #0d9488; }
+    .nav-active-sp { color: #0f766e; font-weight: 700; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -28,34 +30,34 @@
   <!-- =========================================================
        ログイン画面（未ログイン時に表示）
        ========================================================= -->
-  <div id="auth-screen" class="fixed inset-0 z-50 bg-slate-50 flex items-center justify-center p-4 overflow-y-auto">
+  <div id="auth-screen" class="fixed inset-0 z-50 bg-slate-100 flex items-center justify-center p-4 overflow-y-auto">
     <div class="w-full max-w-md bg-white rounded-3xl shadow-xl border border-slate-200 p-6 sm:p-8">
       <div class="text-center mb-6">
-        <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-blue-600 text-white text-2xl font-bold shadow-md mb-3">
+        <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-teal-600 text-white text-2xl font-bold shadow-md mb-3">
           FT
         </div>
         <h1 class="text-2xl font-bold text-slate-900">FocusTeach</h1>
-        <p class="text-sm text-slate-500 mt-1">中学校教員のためのシングルタスク支援</p>
+        <p class="text-sm text-slate-500 mt-1">中学校教員のためのタスク・授業・学級管理</p>
       </div>
 
-      <div id="auth-error" class="hidden mb-4 p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm"></div>
+      <div id="auth-error" class="hidden mb-4 p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm leading-relaxed"></div>
 
       <form id="login-form" class="space-y-4">
         <div>
           <label for="login-email" class="block text-sm font-medium text-slate-700 mb-1">メールアドレス</label>
           <input id="login-email" type="email" required autocomplete="email"
-            class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-base"
-            placeholder="teacher@example.com">
+            class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-teal-500 text-base"
+            placeholder="teacher@example.com" />
         </div>
         <div>
           <label for="login-password" class="block text-sm font-medium text-slate-700 mb-1">パスワード</label>
           <input id="login-password" type="password" required autocomplete="current-password"
-            class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-base"
-            placeholder="••••••••">
+            class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-teal-500 text-base"
+            placeholder="••••••••" />
         </div>
         <button type="submit" id="login-submit-btn"
-          class="w-full py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-bold text-base shadow-sm transition">
-          ログインして同期を開始
+          class="w-full py-3.5 rounded-xl bg-teal-600 hover:bg-teal-700 active:bg-teal-800 text-white font-bold text-base shadow-sm transition">
+          ログインしてクラウド同期を開始
         </button>
       </form>
 
@@ -66,10 +68,10 @@
 
       <button type="button" id="demo-mode-btn"
         class="w-full py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition">
-        デモモードで試す（クラウド同期なし）
+        デモモードで試す（ローカル保存）
       </button>
       <p class="text-xs text-slate-400 text-center mt-4 leading-relaxed">
-        ※ クラウド同期を使うには、コード内の <code class="bg-slate-100 px-1 rounded">firebaseConfig</code> をご自身の設定に書き換えてください。
+        ※ クラウド同期を使うには、コード下部の <code class="bg-slate-100 px-1.5 py-0.5 rounded text-slate-600">firebaseConfig</code> をご自身の設定に書き換えてください。
       </p>
     </div>
   </div>
@@ -82,10 +84,10 @@
     <!-- PC / Chromebook用 左サイドバー -->
     <aside class="hidden md:flex md:flex-col w-64 bg-white border-r border-slate-200 shrink-0 sticky top-0 h-screen">
       <div class="p-5 border-b border-slate-100 flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold text-lg shadow-sm">FT</div>
-        <div>
+        <div class="w-10 h-10 rounded-xl bg-teal-600 text-white flex items-center justify-center font-bold text-lg shadow-sm">FT</div>
+        <div class="min-w-0">
           <div class="font-bold text-slate-900 leading-tight">FocusTeach</div>
-          <div id="sync-status-pc" class="text-xs text-emerald-600 font-medium mt-0.5">同期待機中</div>
+          <div id="sync-status-pc" class="text-xs text-teal-600 font-medium mt-0.5 truncate">同期待機中</div>
         </div>
       </div>
 
@@ -97,13 +99,13 @@
           <span class="text-xl">📋</span><span>2. タスク一覧</span>
         </button>
         <button type="button" data-tab="calendar" class="nav-btn-pc w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-slate-600 hover:bg-slate-100 transition">
-          <span class="text-xl">📅</span><span>3. 予定カレンダー</span>
+          <span class="text-xl">📅</span><span>3. カレンダー</span>
         </button>
         <button type="button" data-tab="templates" class="nav-btn-pc w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-slate-600 hover:bg-slate-100 transition">
-          <span class="text-xl">🏫</span><span>4. テンプレート・進度</span>
+          <span class="text-xl">🏫</span><span>4. テンプレート</span>
         </button>
         <button type="button" data-tab="review" class="nav-btn-pc w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-slate-600 hover:bg-slate-100 transition">
-          <span class="text-xl">✨</span><span>5. 振り返りログ</span>
+          <span class="text-xl">✨</span><span>5. ふりかえり</span>
         </button>
       </nav>
 
@@ -117,153 +119,219 @@
     </aside>
 
     <!-- スマホ用 上部ヘッダー -->
-    <header class="md:hidden sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 px-4 py-3 flex items-center justify-between">
-      <div class="flex items-center gap-2">
-        <div class="w-8 h-8 rounded-lg bg-blue-600 text-white flex items-center justify-center font-bold text-sm">FT</div>
-        <div>
+    <header class="md:hidden sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 px-4 py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-8 h-8 rounded-lg bg-teal-600 text-white flex items-center justify-center font-bold text-sm shrink-0">FT</div>
+        <div class="min-w-0">
           <div class="font-bold text-slate-900 text-sm leading-tight">FocusTeach</div>
-          <div id="sync-status-sp" class="text-[11px] text-emerald-600 font-medium">同期待機中</div>
+          <div id="sync-status-sp" class="text-[11px] text-teal-600 font-medium truncate">同期待機中</div>
         </div>
       </div>
       <button type="button" id="logout-btn-sp"
-        class="px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-medium text-slate-600 active:bg-slate-100">
+        class="px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-medium text-slate-600 active:bg-slate-100 shrink-0">
         ログアウト
       </button>
     </header>
 
     <!-- メインコンテンツ領域 -->
-    <main class="flex-1 p-4 sm:p-6 md:p-8 pb-24 md:pb-8 max-w-5xl w-full mx-auto">
+    <main class="flex-1 p-4 sm:p-6 md:p-8 pb-24 md:pb-10 max-w-5xl w-full mx-auto">
 
       <!-- =====================================================
-           TAB 1: 今やること（フォーカス画面）
+           TAB 1: 今やること（Focus）
            ===================================================== -->
-      <section id="view-focus" class="tab-view space-y-6">
-        <!-- 今日の日付バー -->
+      <section id="view-focus" class="tab-view space-y-5">
+        <!-- 今日の日付ヘッダー -->
         <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 shadow-sm">
           <div>
-            <div class="text-xs font-semibold text-blue-600 uppercase tracking-wider">TODAY</div>
+            <div class="text-xs font-bold text-teal-600 tracking-wider">TODAY</div>
             <h2 id="focus-today-date" class="text-xl sm:text-2xl font-bold text-slate-900 mt-0.5"></h2>
           </div>
-          <button type="button" id="btn-open-interrupt"
-            class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-orange-500 hover:bg-orange-600 active:bg-orange-700 text-white font-bold text-base shadow-sm transition">
-            <span>⚡</span><span>割り込み発生！</span>
-          </button>
-        </div>
-
-        <!-- 割り込み中バナー（一時停止中のタスクがある場合） -->
-        <div id="paused-task-banner" class="hidden bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <div class="text-xs font-bold text-amber-800">⏸ 一時停止して「しおり」を挟んでいる作業</div>
-            <div id="paused-task-title" class="font-bold text-slate-900 mt-0.5"></div>
-            <div id="paused-task-bookmark" class="text-xs text-amber-900 mt-1"></div>
+          <div class="text-xs sm:text-sm text-slate-500">
+            未完了リストの<span class="font-bold text-teal-700">一番上（#1）</span>が自動表示されます
           </div>
-          <button type="button" id="btn-resume-paused"
-            class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-sm shrink-0 transition">
-            元の作業に戻る
-          </button>
         </div>
 
-        <!-- 現在のフォーカスタスク本体 -->
+        <!-- 最優先タスクカード（未完了タスクの先頭） -->
         <div id="focus-card-container"></div>
+
+        <!-- しおりメモ（中断時の状態メモ：1秒自動保存・カーソル消失なし） -->
+        <div class="bg-white rounded-2xl border border-teal-200 p-4 sm:p-5 shadow-sm space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label for="focus-shiori-input" class="text-sm font-bold text-teal-900 flex items-center gap-1.5">
+              <span>🔖 しおりメモ（中断時の状態メモ）</span>
+            </label>
+            <div class="flex items-center gap-2">
+              <span id="focus-shiori-status" class="text-xs font-medium text-teal-600"></span>
+              <button type="button" id="btn-voice-shiori" title="音声入力"
+                class="px-3 py-1.5 rounded-xl bg-teal-50 hover:bg-teal-100 border border-teal-200 text-xs font-bold text-teal-800 transition">
+                🎤 音声入力
+              </button>
+            </div>
+          </div>
+          <p class="text-xs text-slate-500">今の作業がどこまで進んだか・次に何から始めるかを書き留めておけます（入力1秒後に自動保存）。</p>
+          <textarea id="focus-shiori-input" data-autosave="shiori" rows="3"
+            class="w-full p-3.5 rounded-xl border border-slate-300 bg-slate-50/60 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500 text-sm sm:text-base"
+            placeholder="例：1年A組の木工プリント問3まで採点済み。次は16番の生徒から再開する。"></textarea>
+        </div>
+
+        <!-- 突発対応をクイック追加 -->
+        <div class="bg-amber-50/80 rounded-2xl border border-amber-200 p-4 sm:p-5 shadow-sm space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-sm sm:text-base font-bold text-amber-900">⚡ 突発対応をクイック追加（生徒対応・電話・依頼など）</h3>
+          </div>
+          <div class="flex gap-2">
+            <input id="quick-interrupt-input" type="text"
+              class="flex-1 px-4 py-3 rounded-xl border border-amber-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500 text-sm sm:text-base"
+              placeholder="例：保護者へ電話折り返し、2年B組の体調不良対応..." />
+            <button type="button" id="btn-voice-quick-interrupt" title="音声入力"
+              class="px-4 py-3 rounded-xl bg-white hover:bg-amber-100 border border-amber-300 text-amber-900 font-bold text-base shrink-0 transition">
+              🎤
+            </button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <button type="button" id="btn-interrupt-top"
+              class="py-3 px-4 rounded-xl bg-amber-500 hover:bg-amber-600 active:bg-amber-700 text-white font-bold text-sm shadow-sm transition">
+              ⚡ 今やること（先頭）に割り込む
+            </button>
+            <button type="button" id="btn-interrupt-back"
+              class="py-3 px-4 rounded-xl bg-white hover:bg-amber-100 border border-amber-300 text-amber-900 font-bold text-sm transition">
+              📋 リストの後ろに追加する
+            </button>
+          </div>
+        </div>
       </section>
 
       <!-- =====================================================
-           TAB 2: タスク一覧＆3秒キャッチ
+           TAB 2: タスク一覧（Tasks：並び替え＆編集対応）
            ===================================================== -->
-      <section id="view-tasks" class="tab-view hidden space-y-6">
-        <div class="flex items-center justify-between">
-          <h2 class="text-xl sm:text-2xl font-bold text-slate-900">タスク一覧＆3秒キャッチ</h2>
+      <section id="view-tasks" class="tab-view hidden space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900">タスク一覧</h2>
+          <span class="text-xs text-slate-500">「▲ / ▼」や「最優先へ」で順番を入れ替えられます</span>
         </div>
 
-        <!-- 3秒キャッチ入力フォーム -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-4">
-          <div class="flex flex-wrap gap-2">
-            <button type="button" data-cat="urgent" class="cat-select-btn flex-1 min-w-[140px] py-2.5 px-3 rounded-xl border-2 border-orange-500 bg-orange-50 text-orange-800 font-bold text-sm transition">
-              ⚡ 緊急・割り込み
-            </button>
-            <button type="button" data-cat="focus" class="cat-select-btn flex-1 min-w-[140px] py-2.5 px-3 rounded-xl border-2 border-slate-200 bg-white text-slate-600 font-bold text-sm transition">
-              🎯 じっくり集中
-            </button>
-          </div>
+        <!-- タスク新規追加フォーム -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-3.5">
+          <div class="text-sm font-bold text-slate-800">＋ 新しいタスクを追加</div>
 
           <div class="flex gap-2">
-            <input id="quick-task-title" type="text"
-              class="flex-1 px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-base"
-              placeholder="例：1年A組 木工ののこぎり点検、保護者へ折り返し電話...">
-            <button type="button" id="btn-voice-task" title="音声入力"
-              class="px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-lg transition shrink-0">
+            <input id="new-task-title" type="text"
+              class="flex-1 px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-teal-500 text-sm sm:text-base"
+              placeholder="タスク内容（例：1年A組 のこぎり点検、学年だより原稿作成）" />
+            <button type="button" id="btn-voice-new-task" title="音声入力"
+              class="px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-lg shrink-0 transition">
               🎤
             </button>
           </div>
 
-          <div class="flex flex-wrap items-center gap-3">
-            <div class="flex items-center gap-2">
-              <label for="quick-task-date" class="text-xs font-semibold text-slate-500">予定日:</label>
-              <input id="quick-task-date" type="date"
-                class="px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="new-task-cat" class="block text-xs font-bold text-slate-600 mb-1">カテゴリ</label>
+              <select id="new-task-cat" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-500">
+                <option value="prep">📘 授業準備・実習</option>
+                <option value="homeroom">🏫 担任・学級</option>
+                <option value="committee">🗂 委員会・分掌</option>
+                <option value="interrupt">⚡ 突発・その他</option>
+              </select>
             </div>
+            <div>
+              <label for="new-task-date" class="block text-xs font-bold text-slate-600 mb-1">予定日（カレンダー連携）</label>
+              <input id="new-task-date" type="date"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+            </div>
+          </div>
 
-            <label class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-medium cursor-pointer transition">
-              <span>📷 写真添付</span>
-              <input id="quick-task-photo" type="file" accept="image/*" class="hidden">
-            </label>
+          <div>
+            <label for="new-task-memo" class="block text-xs font-bold text-slate-600 mb-1">補足メモ（任意）</label>
+            <input id="new-task-memo" type="text"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"
+              placeholder="例：第2理科室前の棚を確認、提出期限は金曜16時" />
+          </div>
 
-            <div id="quick-photo-preview-wrap" class="hidden items-center gap-2">
-              <img id="quick-photo-preview" src="" alt="添付プレビュー" class="w-10 h-10 object-cover rounded-lg border border-slate-300">
-              <button type="button" id="btn-clear-photo" class="text-xs text-red-600 font-semibold hover:underline">削除</button>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <div class="flex items-center gap-2">
+              <label class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-medium cursor-pointer transition">
+                <span>📷 写真添付</span>
+                <input id="new-task-photo" type="file" accept="image/*" class="hidden" />
+              </label>
+              <div id="new-photo-preview-wrap" class="hidden items-center gap-2">
+                <img id="new-photo-preview" src="" alt="プレビュー" class="w-10 h-10 object-cover rounded-lg border border-slate-300" />
+                <button type="button" id="btn-clear-new-photo" class="text-xs text-red-600 font-semibold hover:underline">削除</button>
+              </div>
             </div>
 
             <button type="button" id="btn-add-task"
-              class="ml-auto px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-sm transition">
-              ＋ 追加する
+              class="px-6 py-3 rounded-xl bg-teal-600 hover:bg-teal-700 active:bg-teal-800 text-white font-bold text-sm shadow-sm transition">
+              ＋ タスクを追加する
             </button>
           </div>
         </div>
 
-        <!-- カテゴリ別タスク一覧 -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <div class="space-y-3">
-            <h3 class="font-bold text-orange-700 flex items-center gap-2 text-base">
-              <span>⚡ 緊急・割り込み</span>
-              <span id="count-urgent" class="text-xs bg-orange-100 text-orange-800 px-2.5 py-0.5 rounded-full">0</span>
-            </h3>
-            <div id="list-urgent" class="space-y-3"></div>
-          </div>
+        <!-- カテゴリ絞り込みフィルタ -->
+        <div class="flex flex-wrap gap-2">
+          <button type="button" data-task-filter="all" class="task-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-teal-600 text-white shadow-sm transition">
+            すべて
+          </button>
+          <button type="button" data-task-filter="prep" class="task-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition">
+            📘 授業準備・実習
+          </button>
+          <button type="button" data-task-filter="homeroom" class="task-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition">
+            🏫 担任・学級
+          </button>
+          <button type="button" data-task-filter="committee" class="task-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition">
+            🗂 委員会・分掌
+          </button>
+          <button type="button" data-task-filter="interrupt" class="task-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition">
+            ⚡ 突発・その他
+          </button>
+        </div>
 
-          <div class="space-y-3">
-            <h3 class="font-bold text-blue-700 flex items-center gap-2 text-base">
-              <span>🎯 じっくり集中</span>
-              <span id="count-focus" class="text-xs bg-blue-100 text-blue-800 px-2.5 py-0.5 rounded-full">0</span>
-            </h3>
-            <div id="list-focus" class="space-y-3"></div>
+        <!-- 未完了タスク一覧 -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between px-1">
+            <h3 class="text-sm font-bold text-slate-700">未完了のタスク（上から優先順）</h3>
+            <span id="active-tasks-count" class="text-xs font-bold text-teal-700 bg-teal-50 px-2.5 py-0.5 rounded-full">0件</span>
           </div>
+          <div id="tasks-list-container" class="space-y-3"></div>
+        </div>
+
+        <!-- 完了済みタスク一覧（折りたたみ式） -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <button type="button" id="btn-toggle-completed" class="w-full flex items-center justify-between text-left py-1">
+            <span class="text-sm font-bold text-slate-700 flex items-center gap-2">
+              <span>✅ 完了済みのタスク</span>
+              <span id="completed-tasks-count" class="text-xs font-bold bg-slate-100 text-slate-600 px-2.5 py-0.5 rounded-full">0件</span>
+            </span>
+            <span id="completed-toggle-arrow" class="text-xs font-bold text-slate-500">▼ 表示する</span>
+          </button>
+          <div id="completed-tasks-container" class="hidden mt-3 pt-3 border-t border-slate-100 space-y-2.5"></div>
         </div>
       </section>
 
       <!-- =====================================================
-           TAB 3: 予定（2週間＆月間カレンダー）
+           TAB 3: カレンダー（2週間＆月間）
            ===================================================== -->
       <section id="view-calendar" class="tab-view hidden space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <h2 class="text-xl sm:text-2xl font-bold text-slate-900">予定カレンダー</h2>
           <div class="inline-flex bg-slate-200 p-1 rounded-xl">
-            <button type="button" id="cal-tab-2w" class="px-4 py-1.5 rounded-lg text-sm font-bold bg-white text-blue-700 shadow-sm transition">
+            <button type="button" id="cal-tab-2w" class="px-4 py-1.5 rounded-lg text-sm font-bold bg-white text-teal-700 shadow-sm transition">
               2週間（今週・来週）
             </button>
             <button type="button" id="cal-tab-month" class="px-4 py-1.5 rounded-lg text-sm font-bold text-slate-600 transition">
-              月間
+              月間カレンダー
             </button>
           </div>
         </div>
 
         <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
-          <div class="flex items-center justify-between mb-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
             <button type="button" id="cal-prev" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm">
               ◀ 前へ
             </button>
             <div id="cal-header-label" class="font-bold text-base sm:text-lg text-slate-900"></div>
             <div class="flex items-center gap-2">
-              <button type="button" id="cal-today" class="px-3 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 font-bold text-xs sm:text-sm">
+              <button type="button" id="cal-today" class="px-3 py-2 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-700 font-bold text-xs sm:text-sm">
                 今日
               </button>
               <button type="button" id="cal-next" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm">
@@ -272,47 +340,59 @@
             </div>
           </div>
 
-          <p class="text-xs text-slate-500 mb-3">※ 日付をクリックすると、その日のタスクや行事予定を追加できます。</p>
           <div id="calendar-grid-container"></div>
+        </div>
+
+        <!-- 選択した日付のタスク一覧＆直接追加 -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 id="cal-selected-date-title" class="font-bold text-slate-900 text-base"></h3>
+            <button type="button" id="btn-cal-quick-add"
+              class="px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs sm:text-sm shadow-sm transition">
+              ＋ この日にタスクを追加
+            </button>
+          </div>
+          <div id="cal-selected-tasks-list" class="space-y-2.5"></div>
         </div>
       </section>
 
       <!-- =====================================================
-           TAB 4: テンプレート・進度（2タブ構成）
+           TAB 4: テンプレート（授業進度）
            ===================================================== -->
       <section id="view-templates" class="tab-view hidden space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-3">
-          <h2 class="text-xl sm:text-2xl font-bold text-slate-900">テンプレート・授業進度</h2>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900">テンプレート（授業進度）</h2>
           <div class="inline-flex bg-slate-200 p-1 rounded-xl">
-            <button type="button" id="tpl-tab-classes" class="px-4 py-1.5 rounded-lg text-sm font-bold bg-white text-blue-700 shadow-sm transition">
-              ① 授業進度・実習メモ
+            <button type="button" id="tpl-tab-classes" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-white text-teal-700 shadow-sm transition">
+              クラス別・授業進度
             </button>
-            <button type="button" id="tpl-tab-sets" class="px-4 py-1.5 rounded-lg text-sm font-bold text-slate-600 transition">
-              ② 業務セット一括追加
+            <button type="button" id="tpl-tab-sets" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-slate-600 transition">
+              業務セット（一括追加）
             </button>
           </div>
         </div>
 
-        <!-- サブタブ①：授業進度・実習メモ -->
+        <!-- サブタブ1：クラス別授業進度 -->
         <div id="tpl-panel-classes" class="space-y-4">
-          <div class="flex justify-end">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <p class="text-xs sm:text-sm text-slate-500">単元名・進度・次回一言メモは入力すると自動で保存されます。</p>
             <button type="button" id="btn-open-add-class"
-              class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-sm transition">
-              ＋ 担当クラスを追加
+              class="px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm shadow-sm transition">
+              ＋ クラスを追加
             </button>
           </div>
           <div id="class-cards-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
         </div>
 
-        <!-- サブタブ②：業務セット（一括追加） -->
+        <!-- サブタブ2：業務セット（一括追加） -->
         <div id="tpl-panel-sets" class="hidden space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-slate-200">
+          <div class="flex flex-wrap items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
             <div class="flex items-center gap-2">
               <label for="set-target-date" class="text-sm font-bold text-slate-700">追加先の日付:</label>
-              <input id="set-target-date" type="date" class="px-3 py-2 rounded-xl border border-slate-300 text-sm">
+              <input id="set-target-date" type="date" class="px-3 py-2 rounded-xl border border-slate-300 text-sm" />
             </div>
             <button type="button" id="btn-open-add-set"
-              class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-sm transition">
+              class="px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm shadow-sm transition">
               ＋ 新しい業務セットを作成
             </button>
           </div>
@@ -321,24 +401,29 @@
       </section>
 
       <!-- =====================================================
-           TAB 5: 振り返りログ（できたことログ）
+           TAB 5: ふりかえり（活動ログ）
            ===================================================== -->
-      <section id="view-review" class="tab-view hidden space-y-6">
-        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">振り返りログ（できたこと）</h2>
+      <section id="view-review" class="tab-view hidden space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900">ふりかえり（活動ログ）</h2>
+          <span id="review-today-badge" class="px-3.5 py-1.5 rounded-full bg-teal-600 text-white font-bold text-xs sm:text-sm shadow-sm">
+            今日の達成：0件
+          </span>
+        </div>
 
         <!-- サマリーカード -->
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
-            <div class="text-xs font-semibold text-slate-500">今日完了</div>
-            <div id="stat-today-total" class="text-3xl font-bold text-blue-600 mt-1">0</div>
+            <div class="text-xs font-semibold text-slate-500">今日完了した数</div>
+            <div id="stat-today-total" class="text-3xl font-bold text-teal-600 mt-1">0</div>
           </div>
           <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
-            <div class="text-xs font-semibold text-slate-500">うち割り込み対応</div>
-            <div id="stat-today-urgent" class="text-3xl font-bold text-orange-500 mt-1">0</div>
+            <div class="text-xs font-semibold text-slate-500">うち授業・学級・分掌</div>
+            <div id="stat-today-planned" class="text-3xl font-bold text-sky-600 mt-1">0</div>
           </div>
           <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
-            <div class="text-xs font-semibold text-slate-500">うちじっくりタスク</div>
-            <div id="stat-today-focus" class="text-3xl font-bold text-emerald-600 mt-1">0</div>
+            <div class="text-xs font-semibold text-slate-500">うち突発対応</div>
+            <div id="stat-today-interrupt" class="text-3xl font-bold text-amber-600 mt-1">0</div>
           </div>
           <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
             <div class="text-xs font-semibold text-slate-500">今週の合計</div>
@@ -346,33 +431,36 @@
           </div>
         </div>
 
-        <!-- 今日のひとこと振り返り -->
+        <!-- 今日のひとこと振り返り（日付ごとに1秒自動保存） -->
         <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-3">
-          <div class="flex items-center justify-between gap-2">
-            <label for="daily-reflection-input" class="font-bold text-slate-800 text-sm sm:text-base">
-              📝 今日のひとこと振り返り（自動保存）
-            </label>
+          <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2">
-              <input id="reflection-date-picker" type="date" class="px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs sm:text-sm">
+              <label for="daily-reflection-input" class="font-bold text-slate-800 text-sm sm:text-base">
+                📝 今日のひとこと振り返り
+              </label>
+              <span id="reflection-save-status" class="text-xs font-medium text-teal-600"></span>
+            </div>
+            <div class="flex items-center gap-2">
+              <input id="reflection-date-picker" type="date" class="px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs sm:text-sm" />
               <button type="button" id="btn-voice-reflection" title="音声入力"
                 class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm">
                 🎤
               </button>
             </div>
           </div>
-          <textarea id="daily-reflection-input" rows="3"
-            class="w-full p-3.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base"
+          <textarea id="daily-reflection-input" data-autosave="reflection" rows="3"
+            class="w-full p-3.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-teal-500 text-sm sm:text-base"
             placeholder="例：2年A組の調理実習を安全に終えられた。明日は1年B組の木材カット準備から始める。"></textarea>
         </div>
 
-        <!-- 完了ログ一覧 -->
+        <!-- 完了したタスクの自動一覧 -->
         <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <h3 class="font-bold text-slate-800">完了したタスク一覧</h3>
+            <h3 class="font-bold text-slate-800">完了したタスクの一覧</h3>
             <div class="inline-flex bg-slate-100 p-1 rounded-xl">
-              <button type="button" data-filter="today" class="log-filter-btn px-3 py-1 rounded-lg text-xs font-bold bg-white text-blue-700 shadow-sm">今日</button>
-              <button type="button" data-filter="week" class="log-filter-btn px-3 py-1 rounded-lg text-xs font-bold text-slate-600">今週</button>
-              <button type="button" data-filter="all" class="log-filter-btn px-3 py-1 rounded-lg text-xs font-bold text-slate-600">すべて</button>
+              <button type="button" data-log-filter="today" class="log-filter-btn px-3 py-1 rounded-lg text-xs font-bold bg-white text-teal-700 shadow-sm">今日</button>
+              <button type="button" data-log-filter="week" class="log-filter-btn px-3 py-1 rounded-lg text-xs font-bold text-slate-600">今週</button>
+              <button type="button" data-log-filter="all" class="log-filter-btn px-3 py-1 rounded-lg text-xs font-bold text-slate-600">すべて</button>
             </div>
           </div>
           <div id="review-log-list" class="space-y-2.5"></div>
@@ -391,42 +479,76 @@
           <span class="text-xl leading-none">📋</span><span>タスク</span>
         </button>
         <button type="button" data-tab="calendar" class="nav-btn-sp flex flex-col items-center justify-center text-slate-500 text-[10px] gap-0.5">
-          <span class="text-xl leading-none">📅</span><span>予定</span>
+          <span class="text-xl leading-none">📅</span><span>カレンダー</span>
         </button>
         <button type="button" data-tab="templates" class="nav-btn-sp flex flex-col items-center justify-center text-slate-500 text-[10px] gap-0.5">
           <span class="text-xl leading-none">🏫</span><span>テンプレ</span>
         </button>
         <button type="button" data-tab="review" class="nav-btn-sp flex flex-col items-center justify-center text-slate-500 text-[10px] gap-0.5">
-          <span class="text-xl leading-none">✨</span><span>振り返り</span>
+          <span class="text-xl leading-none">✨</span><span>ふりかえり</span>
         </button>
       </div>
     </nav>
   </div>
 
   <!-- =========================================================
-       モーダル群（alert / confirm の代替）
+       モーダル群（alert / confirm 不使用）
        ========================================================= -->
 
-  <!-- 割り込み発生モーダル -->
-  <div id="modal-interrupt" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4">
-      <h3 class="text-lg font-bold text-orange-600">⚡ 割り込み発生！</h3>
-      <p class="text-sm text-slate-600">今の作業に「しおり」を残して一時停止し、割り込み対応へ切り替えます。</p>
-      <div>
-        <label class="block text-xs font-bold text-slate-700 mb-1">今の作業のしおり（どこまでやったか）</label>
-        <input id="interrupt-bookmark-input" type="text"
-          class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"
-          placeholder="例：プリントの問3まで作成済み">
+  <!-- タスク編集モーダル -->
+  <div id="modal-edit-task" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-bold text-slate-900">✏️ タスクを編集する</h3>
+        <button type="button" data-close-modal="modal-edit-task" class="text-slate-400 hover:text-slate-600 text-lg font-bold px-2">✕</button>
       </div>
+
+      <input type="hidden" id="edit-task-id" />
+
       <div>
-        <label class="block text-xs font-bold text-slate-700 mb-1">割り込みの内容（電話・頼まれごと等）</label>
-        <input id="interrupt-title-input" type="text"
-          class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"
-          placeholder="例：保護者からの電話対応、生徒指導の聞き取り">
+        <label for="edit-task-title" class="block text-xs font-bold text-slate-700 mb-1">タスク内容</label>
+        <input id="edit-task-title" type="text"
+          class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-teal-500"
+          placeholder="タスク内容を入力" />
       </div>
+
+      <div>
+        <label for="edit-task-cat" class="block text-xs font-bold text-slate-700 mb-1">カテゴリ</label>
+        <select id="edit-task-cat" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-500">
+          <option value="prep">📘 授業準備・実習</option>
+          <option value="homeroom">🏫 担任・学級</option>
+          <option value="committee">🗂 委員会・分掌</option>
+          <option value="interrupt">⚡ 突発・その他</option>
+        </select>
+      </div>
+
+      <div>
+        <div class="flex items-center justify-between mb-1">
+          <label for="edit-task-date" class="text-xs font-bold text-slate-700">予定日（カレンダー連携）</label>
+          <div class="flex gap-1.5">
+            <button type="button" id="btn-edit-date-today" class="px-2 py-0.5 rounded bg-teal-50 text-teal-700 text-[11px] font-bold hover:bg-teal-100">今日</button>
+            <button type="button" id="btn-edit-date-tomorrow" class="px-2 py-0.5 rounded bg-teal-50 text-teal-700 text-[11px] font-bold hover:bg-teal-100">明日</button>
+            <button type="button" id="btn-edit-date-clear" class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[11px] font-bold hover:bg-slate-200">日付なし</button>
+          </div>
+        </div>
+        <input id="edit-task-date" type="date"
+          class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+      </div>
+
+      <div>
+        <label for="edit-task-memo" class="block text-xs font-bold text-slate-700 mb-1">補足メモ</label>
+        <textarea id="edit-task-memo" rows="3"
+          class="w-full p-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"
+          placeholder="場所・提出先・引き継ぎ事項などのメモ"></textarea>
+      </div>
+
       <div class="flex justify-end gap-2 pt-2">
-        <button type="button" data-close-modal="modal-interrupt" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 font-bold text-sm">キャンセル</button>
-        <button type="button" id="btn-confirm-interrupt" class="px-5 py-2 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-bold text-sm">切り替える</button>
+        <button type="button" data-close-modal="modal-edit-task" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm">
+          キャンセル
+        </button>
+        <button type="button" id="btn-save-edit-task" class="px-6 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm shadow-sm">
+          保存する
+        </button>
       </div>
     </div>
   </div>
@@ -434,22 +556,29 @@
   <!-- カレンダー日付タスク追加モーダル -->
   <div id="modal-cal-add" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4">
-      <h3 class="text-lg font-bold text-slate-900">📅 <span id="cal-modal-date-label"></span> の予定・タスク追加</h3>
+      <h3 class="text-lg font-bold text-slate-900">📅 <span id="cal-modal-date-label"></span> にタスクを追加</h3>
       <div>
-        <label class="block text-xs font-bold text-slate-700 mb-1">内容</label>
+        <label for="cal-modal-title" class="block text-xs font-bold text-slate-700 mb-1">タスク内容</label>
         <input id="cal-modal-title" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"
-          placeholder="例：体育祭の係打ち合わせ（目的：当日の動線確認）">
+          placeholder="例：体育祭の係打ち合わせ（目的：当日の動線確認）" />
       </div>
       <div>
-        <label class="block text-xs font-bold text-slate-700 mb-1">カテゴリ</label>
+        <label for="cal-modal-cat" class="block text-xs font-bold text-slate-700 mb-1">カテゴリ</label>
         <select id="cal-modal-cat" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white">
-          <option value="focus">🎯 じっくり集中（授業準備・行事確認など）</option>
-          <option value="urgent">⚡ 緊急・割り込み</option>
+          <option value="prep">📘 授業準備・実習</option>
+          <option value="homeroom">🏫 担任・学級</option>
+          <option value="committee">🗂 委員会・分掌</option>
+          <option value="interrupt">⚡ 突発・その他</option>
         </select>
+      </div>
+      <div>
+        <label for="cal-modal-memo" class="block text-xs font-bold text-slate-700 mb-1">補足メモ（任意）</label>
+        <input id="cal-modal-memo" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"
+          placeholder="例：3限終了後に会議室へ" />
       </div>
       <div class="flex justify-end gap-2 pt-2">
         <button type="button" data-close-modal="modal-cal-add" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 font-bold text-sm">閉じる</button>
-        <button type="button" id="btn-cal-modal-save" class="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm">追加する</button>
+        <button type="button" id="btn-cal-modal-save" class="px-5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm">追加する</button>
       </div>
     </div>
   </div>
@@ -459,16 +588,16 @@
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4">
       <h3 class="text-lg font-bold text-slate-900">🏫 担当クラスを追加</h3>
       <div>
-        <label class="block text-xs font-bold text-slate-700 mb-1">クラス名</label>
-        <input id="new-class-name" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" placeholder="例：3年A組">
+        <label for="new-class-name" class="block text-xs font-bold text-slate-700 mb-1">クラス名</label>
+        <input id="new-class-name" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" placeholder="例：3年A組" />
       </div>
       <div>
-        <label class="block text-xs font-bold text-slate-700 mb-1">教科・分野</label>
-        <input id="new-class-subject" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" placeholder="例：技術（プログラミング）">
+        <label for="new-class-subject" class="block text-xs font-bold text-slate-700 mb-1">教科</label>
+        <input id="new-class-subject" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" placeholder="例：技術 / 家庭" />
       </div>
       <div class="flex justify-end gap-2 pt-2">
         <button type="button" data-close-modal="modal-add-class" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 font-bold text-sm">キャンセル</button>
-        <button type="button" id="btn-save-new-class" class="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm">追加する</button>
+        <button type="button" id="btn-save-new-class" class="px-5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm">追加する</button>
       </div>
     </div>
   </div>
@@ -478,17 +607,17 @@
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4">
       <h3 class="text-lg font-bold text-slate-900">📦 新しい業務セットを作成</h3>
       <div>
-        <label class="block text-xs font-bold text-slate-700 mb-1">セット名</label>
-        <input id="new-set-name" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" placeholder="例：期末テスト採点ルーティン">
+        <label for="new-set-name" class="block text-xs font-bold text-slate-700 mb-1">セット名</label>
+        <input id="new-set-name" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" placeholder="例：期末テスト採点ルーティン" />
       </div>
       <div>
-        <label class="block text-xs font-bold text-slate-700 mb-1">含めるタスク（1行に1つ入力）</label>
+        <label for="new-set-items" class="block text-xs font-bold text-slate-700 mb-1">含めるタスク（1行に1つ入力）</label>
         <textarea id="new-set-items" rows="4" class="w-full p-3 rounded-xl border border-slate-300 text-sm"
           placeholder="模範解答の最終チェック&#10;採点基準の統一確認&#10;点数入力と検算"></textarea>
       </div>
       <div class="flex justify-end gap-2 pt-2">
         <button type="button" data-close-modal="modal-add-set" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 font-bold text-sm">キャンセル</button>
-        <button type="button" id="btn-save-new-set" class="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm">保存する</button>
+        <button type="button" id="btn-save-new-set" class="px-5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm">保存する</button>
       </div>
     </div>
   </div>
@@ -496,7 +625,7 @@
   <!-- 写真拡大モーダル -->
   <div id="modal-photo" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
     <div class="relative max-w-3xl w-full flex flex-col items-center">
-      <img id="modal-photo-img" src="" alt="拡大写真" class="max-h-[80vh] rounded-2xl shadow-2xl object-contain bg-white">
+      <img id="modal-photo-img" src="" alt="拡大写真" class="max-h-[80vh] rounded-2xl shadow-2xl object-contain bg-white" />
       <button type="button" data-close-modal="modal-photo"
         class="mt-4 px-6 py-2.5 rounded-xl bg-white text-slate-900 font-bold text-sm shadow">
         閉じる
@@ -508,18 +637,19 @@
   <div id="toast" class="hidden fixed bottom-20 md:bottom-6 right-4 md:right-6 z-50 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg text-sm font-medium"></div>
 
   <!-- =========================================================
-       アプリケーションロジック（Firebase v11 + リアルタイム同期）
+       アプリケーションロジック（Firebase v10 + IME安全自動保存）
        ========================================================= -->
   <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     // =========================================================================
     // ★ Firebase設定（ここをご自身のFirebaseプロジェクトの設定に書き換えてください）
+    //   Firebaseコンソール > プロジェクトの概要 > 設定(⚙️) > マイアプリ からコピー
     // =========================================================================
     const firebaseConfig = {
-       apiKey: "AIzaSyDGkluDE1SfQSEW3bvG6Dl0TrETjS9Q4Zg",
+      apiKey: "AIzaSyDGkluDE1SfQSEW3bvG6Dl0TrETjS9Q4Zg",
 
   authDomain: "singletask-37264.firebaseapp.com",
 
@@ -533,18 +663,80 @@
 
     };
 
-    // Firebase初期化（未設定でもデモモードが動くように安全に処理）
+    // Firebase初期化（未設定でもデモモードが安全に動作）
     let auth = null;
     let db = null;
-    const isFirebaseConfigured = firebaseConfig.apiKey && firebaseConfig.apiKey !== "YOUR_API_KEY";
+    const isFirebaseConfigured = Boolean(firebaseConfig.apiKey && firebaseConfig.apiKey !== "YOUR_API_KEY");
     if (isFirebaseConfigured) {
       try {
         const app = initializeApp(firebaseConfig);
         auth = getAuth(app);
         db = getFirestore(app);
       } catch (err) {
-        console.error("Firebase init error:", err);
+        console.error("Firebase initialization error:", err);
       }
+    }
+
+    // =========================================================================
+    // セッション識別子・IME/入力保護用の状態変数
+    // =========================================================================
+    const CLIENT_ID = "cli_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 9);
+    const DEMO_STORAGE_KEY = "focusteach_demo_state_v3";
+
+    let isComposing = false;          // 日本語IME変換中かどうか
+    let isInputFocused = false;       // input / textarea / select にフォーカス中かどうか
+    let pendingRemoteRender = false;  // 他端末からの更新を待機中かどうか
+    let saveDebounceTimer = null;     // 自動保存デバウンスタイマー
+    let activeSaveStatusEl = null;    // 入力中のフィールド横の保存ステータス要素
+
+    // グローバルフォーカス監視（入力中はDOM再描画を絶対に起こさない）
+    document.addEventListener("focusin", (e) => {
+      const tag = e.target && e.target.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") {
+        isInputFocused = true;
+      }
+    });
+
+    document.addEventListener("focusout", () => {
+      setTimeout(() => {
+        const el = document.activeElement;
+        const tag = el && el.tagName;
+        isInputFocused = Boolean(tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT");
+        if (pendingRemoteRender && !isUserTypingNow() && !isAnyModalOpen()) {
+          pendingRemoteRender = false;
+          setSyncStatus("同期済み ✓", "ok");
+          renderAll();
+        }
+      }, 80);
+    });
+
+    // グローバルIME監視（日本語変換中に再描画・保存が走らないように保護）
+    document.addEventListener("compositionstart", () => {
+      isComposing = true;
+    });
+
+    document.addEventListener("compositionend", (e) => {
+      isComposing = false;
+      const target = e.target;
+      if (target && target.dataset && target.dataset.autosave) {
+        triggerAutosaveField(target, false);
+      }
+    });
+
+    function isUserTypingNow() {
+      if (isComposing || isInputFocused) return true;
+      const el = document.activeElement;
+      if (!el) return false;
+      const tag = el.tagName;
+      return tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
+    }
+
+    function isAnyModalOpen() {
+      const modalIds = ["modal-edit-task", "modal-cal-add", "modal-add-class", "modal-add-set", "modal-photo"];
+      return modalIds.some((id) => {
+        const el = document.getElementById(id);
+        return el && !el.classList.contains("hidden");
+      });
     }
 
     // =========================================================================
@@ -570,6 +762,12 @@
 
     function getTodayStr() {
       return toDateStr(new Date());
+    }
+
+    function getTomorrowStr() {
+      const d = new Date();
+      d.setDate(d.getDate() + 1);
+      return toDateStr(d);
     }
 
     function formatJapaneseDate(dateObj) {
@@ -598,28 +796,54 @@
       toastTimer = setTimeout(() => el.classList.add("hidden"), 2600);
     }
 
-    // 音声入力ヘルパー（Web Speech API）
+    // カテゴリ正規化＆表示メタデータ（既存データのカテゴリ名も完全互換）
+    function normalizeCategory(cat) {
+      if (cat === "interrupt" || cat === "urgent") return "interrupt";
+      if (cat === "homeroom") return "homeroom";
+      if (cat === "committee" || cat === "plan") return "committee";
+      return "prep"; // "prep" | "deep" | "focus"
+    }
+
+    function getCategoryMeta(cat) {
+      const c = normalizeCategory(cat);
+      if (c === "interrupt") {
+        return { label: "⚡ 突発・その他", short: "⚡ 突発", badge: "bg-amber-100 text-amber-900 border border-amber-200", pill: "bg-amber-100 text-amber-900" };
+      }
+      if (c === "homeroom") {
+        return { label: "🏫 担任・学級", short: "🏫 担任・学級", badge: "bg-emerald-100 text-emerald-900 border border-emerald-200", pill: "bg-emerald-100 text-emerald-900" };
+      }
+      if (c === "committee") {
+        return { label: "🗂 委員会・分掌", short: "🗂 委員会・分掌", badge: "bg-sky-100 text-sky-900 border border-sky-200", pill: "bg-sky-100 text-sky-900" };
+      }
+      return { label: "📘 授業準備・実習", short: "📘 授業準備", badge: "bg-teal-100 text-teal-900 border border-teal-200", pill: "bg-teal-100 text-teal-900" };
+    }
+
+    // 音声入力（Web Speech API ja-JP）
     function startVoiceInput(onResult) {
       const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SpeechRecognition) {
         showToast("このブラウザは音声入力に対応していません");
         return;
       }
-      const rec = new SpeechRecognition();
-      rec.lang = "ja-JP";
-      rec.interimResults = false;
-      showToast("🎤 話しかけてください...");
-      rec.onresult = (e) => {
-        const text = e.results[0][0].transcript;
-        onResult(text);
-        showToast("音声を入力しました");
-      };
-      rec.onerror = () => showToast("音声認識を終了しました");
-      rec.start();
+      try {
+        const rec = new SpeechRecognition();
+        rec.lang = "ja-JP";
+        rec.interimResults = false;
+        showToast("🎤 話しかけてください...");
+        rec.onresult = (e) => {
+          const text = e.results[0][0].transcript;
+          onResult(text);
+          showToast("音声を入力しました");
+        };
+        rec.onerror = () => showToast("音声入力を終了しました");
+        rec.start();
+      } catch {
+        showToast("音声入力を開始できませんでした");
+      }
     }
 
-    // 画像圧縮ヘルパー（CanvasでBase64化）
-    function compressImage(file, maxSize = 800, quality = 0.7) {
+    // 画像圧縮（最大600px JPEG 品質0.6）
+    function compressImage(file, maxSize = 600, quality = 0.6) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onload = (ev) => {
@@ -652,7 +876,7 @@
     }
 
     // =========================================================================
-    // 初期データ（デフォルト状態）
+    // デフォルトデータ＆既存Firebaseデータ100%互換正規化
     // =========================================================================
     function createDefaultState() {
       const today = getTodayStr();
@@ -661,47 +885,59 @@
           {
             id: uid(),
             title: "1年A組 木工実習の材料・のこぎり点検",
-            category: "focus",
+            category: "prep",
             date: today,
-            bookmark: "のこぎり15本まで確認済み。次は残り15本とげんのうをチェック",
-            steps: [
-              { id: uid(), text: "のこぎりの刃の欠けを確認", done: true },
-              { id: uid(), text: "予備の木材を棚から出しておく", done: false },
-              { id: uid(), text: "安全指導スライドを1枚目にセット", done: false }
-            ],
-            photo: "",
+            memo: "のこぎり15本まで確認済み。次は残り15本とげんのうをチェック",
+            bookmark: "",
+            steps: [],
+            photos: [],
+            completed: false
+          },
+          {
+            id: uid(),
+            title: "朝の会・連絡事項と提出物の回収確認",
+            category: "homeroom",
+            date: today,
+            memo: "生活記録ノートと進路希望調査の未提出者を確認",
+            bookmark: "",
+            steps: [],
+            photos: [],
             completed: false
           },
           {
             id: uid(),
             title: "来週の学年行事「目的と担当箇所」を確認する",
-            category: "focus",
+            category: "committee",
             date: today,
+            memo: "要項プリントの役割分担表をチェック",
             bookmark: "",
             steps: [],
-            photo: "",
+            photos: [],
             completed: false
           }
         ],
+        shiori: "",
         currentFocusId: null,
         pausedFocusId: null,
         completedLogs: [],
         reflections: {},
         classes: [
-          { id: uid(), name: "1年A組", subject: "技術", stage: "②実習・作業中", tags: ["次回続きから"], memo: "けがき完了。次回は切断からスタート" },
-          { id: uid(), name: "1年B組", subject: "技術", stage: "①導入・説明", tags: ["プリント配布"], memo: "設計図の書き方を説明済み" },
-          { id: uid(), name: "2年A組", subject: "家庭科", stage: "②実習・作業中", tags: ["材料・道具補充", "安全注意"], memo: "調理実習の班分け完了。包丁の本数確認" },
-          { id: uid(), name: "2年B組", subject: "家庭科", stage: "③まとめ", tags: [], memo: "振り返りシート回収済み" }
+          { id: uid(), name: "1年A組", subject: "技術・家庭", unit: "材料と加工（木工）", stage: "② 制作・実習中", tags: ["次回続きから"], memo: "けがき完了。次回は切断からスタート" },
+          { id: uid(), name: "1年B組", subject: "技術・家庭", unit: "材料と加工（木工）", stage: "① 導入", tags: ["プリント準備"], memo: "設計図の書き方を説明済み" },
+          { id: uid(), name: "1年C組", subject: "技術・家庭", unit: "材料と加工（木工）", stage: "① 導入", tags: [], memo: "" },
+          { id: uid(), name: "2年A組", subject: "技術・家庭", unit: "食生活と自立（調理実習）", stage: "② 制作・実習中", tags: ["材料・道具補充", "安全注意"], memo: "班分け完了。包丁の本数とアレルギー確認" },
+          { id: uid(), name: "2年B組", subject: "技術・家庭", unit: "食生活と自立（調理実習）", stage: "③ まとめ・評価", tags: ["評価・提出物"], memo: "振り返りシート回収済み" },
+          { id: uid(), name: "2年C組", subject: "技術・家庭", unit: "食生活と自立（調理実習）", stage: "① 導入", tags: [], memo: "" }
         ],
         taskSets: [
           {
             id: uid(),
-            name: "製作実習の準備（技術）",
+            name: "製作実習の準備",
             items: ["工具・のこぎりの安全点検", "木材・部品の班別仕分け", "作業手順プリントの印刷", "救急箱・ほうきの配置確認"]
           },
           {
             id: uid(),
-            name: "調理実習の準備（家庭科）",
+            name: "調理実習の準備",
             items: ["食材の発注・冷蔵庫確認", "包丁・まな板・布巾の衛生チェック", "アレルギー対応生徒の再確認", "調理台ごとの器具セット"]
           },
           {
@@ -718,57 +954,302 @@
       };
     }
 
+    function normalizeState(raw) {
+      const def = createDefaultState();
+      // stateJsonラッパーで渡された場合も展開
+      const base = raw && typeof raw.stateJson === "string" ? JSON.parse(raw.stateJson) : (raw || {});
+      const s = { ...def, ...base };
+
+      s.tasks = (Array.isArray(s.tasks) ? s.tasks : []).map((t) => {
+        const photos = Array.isArray(t.photos) ? t.photos : (t.photo ? [t.photo] : []);
+        const cat = normalizeCategory(t.category);
+        const memo = t.memo !== undefined ? t.memo : (t.bookmark || "");
+        return {
+          ...t,
+          id: t.id || uid(),
+          title: t.title || "",
+          category: cat,
+          date: t.date || "",
+          memo,
+          bookmark: t.bookmark !== undefined ? t.bookmark : memo,
+          steps: Array.isArray(t.steps) ? t.steps : [],
+          photos,
+          completed: Boolean(t.completed)
+        };
+      });
+
+      // しおりメモの互換保持（state.shiori または先頭タスクのbookmark）
+      if (typeof s.shiori !== "string") {
+        const firstActive = s.tasks.find((t) => !t.completed);
+        s.shiori = (firstActive && firstActive.bookmark) ? firstActive.bookmark : "";
+      }
+
+      // 完了ログの互換保持
+      s.completedLogs = (Array.isArray(s.completedLogs) ? s.completedLogs : []).map((l) => ({
+        ...l,
+        id: l.id || uid(),
+        title: l.title || "",
+        category: normalizeCategory(l.category),
+        memo: l.memo || l.bookmark || "",
+        date: l.date || getTodayStr(),
+        time: l.time || ""
+      }));
+
+      // クラス進度テンプレートの互換保持（classes または templates）
+      const rawClasses = Array.isArray(s.classes) ? s.classes : (Array.isArray(s.templates) ? s.templates : def.classes);
+      s.classes = rawClasses.map((c) => ({
+        id: c.id || uid(),
+        name: c.name || "クラス",
+        subject: c.subject || "技術・家庭",
+        unit: c.unit || "",
+        stage: c.stage || "① 導入",
+        tags: Array.isArray(c.tags) ? c.tags : [],
+        memo: c.memo || ""
+      }));
+
+      s.taskSets = Array.isArray(s.taskSets) ? s.taskSets : def.taskSets;
+      s.reflections = s.reflections && typeof s.reflections === "object" ? s.reflections : {};
+      return s;
+    }
+
     // =========================================================================
-    // アプリケーション状態管理
+    // アプリケーション状態＆保存エンジン（デバウンス + CLIENT_ID付き）
     // =========================================================================
     let state = createDefaultState();
     let currentUser = null;
     let isDemoMode = false;
     let unsubscribeSnapshot = null;
-    let saveDebounceTimer = null;
 
-    // UI状態
+    // UIローカル状態
     let activeTab = "focus";
-    let quickCategory = "urgent";
-    let pendingPhotoBase64 = "";
+    let taskFilter = "all";
+    let showCompletedTasks = false;
+    let pendingNewPhoto = "";
     let calendarMode = "2w"; // "2w" | "month"
     let calendarAnchorDate = new Date();
-    let calModalTargetDate = getTodayStr();
+    let selectedCalDate = getTodayStr();
     let logFilter = "today";
 
-    function setSyncStatus(text, isOk = true) {
+    function setSyncStatus(text, tone = "ok") {
+      const colorMap = {
+        ok: "text-teal-600",
+        warn: "text-amber-600",
+        err: "text-red-600",
+        muted: "text-slate-500"
+      };
+      const cls = colorMap[tone] || colorMap.ok;
       const pc = document.getElementById("sync-status-pc");
       const sp = document.getElementById("sync-status-sp");
-      [pc, sp].forEach((el) => {
-        if (!el) return;
-        el.textContent = text;
-        el.className = el.id.includes("sp")
-          ? `text-[11px] font-medium ${isOk ? "text-emerald-600" : "text-amber-600"}`
-          : `text-xs font-medium mt-0.5 ${isOk ? "text-emerald-600" : "text-amber-600"}`;
-      });
+      if (pc) {
+        pc.textContent = text;
+        pc.className = `text-xs font-medium mt-0.5 truncate ${cls}`;
+      }
+      if (sp) {
+        sp.textContent = text;
+        sp.className = `text-[11px] font-medium truncate ${cls}`;
+      }
     }
 
-    function saveState() {
+    // FirestoreまたはlocalStorageへ書き込み
+    async function executeSave(statusEl = null) {
+      const targetStatusEl = statusEl || activeSaveStatusEl;
+
       if (isDemoMode || !currentUser || !db) {
-        if (isDemoMode) setSyncStatus("デモモード（端末内のみ）", false);
+        try {
+          localStorage.setItem(DEMO_STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          console.error("LocalStorage save error:", err);
+        }
+        setSyncStatus("オフライン/デモ（ローカル保存）", "muted");
+        if (targetStatusEl && document.body.contains(targetStatusEl)) {
+          targetStatusEl.textContent = "✓ 自動保存済み";
+          targetStatusEl.className = "text-xs font-medium text-teal-600";
+        }
         return;
       }
-      setSyncStatus("保存中...", false);
-      clearTimeout(saveDebounceTimer);
-      saveDebounceTimer = setTimeout(async () => {
-        try {
-          const ref = doc(db, "users", currentUser.uid, "appData", "main");
-          await setDoc(ref, { payload: JSON.stringify(state), updatedAt: Date.now() }, { merge: true });
-          setSyncStatus("クラウド同期済み ✓", true);
-        } catch (err) {
-          console.error("Save error:", err);
-          setSyncStatus("保存エラー", false);
+
+      setSyncStatus("保存中...", "warn");
+      try {
+        const ref = doc(db, "users", currentUser.uid, "appData", "state");
+        await setDoc(ref, {
+          stateJson: JSON.stringify(state),
+          updatedBy: CLIENT_ID,
+          updatedAt: Date.now()
+        }, { merge: true });
+        setSyncStatus("同期済み ✓", "ok");
+        if (targetStatusEl && document.body.contains(targetStatusEl)) {
+          targetStatusEl.textContent = "✓ 自動保存済み";
+          targetStatusEl.className = "text-xs font-medium text-teal-600";
         }
-      }, 400);
+      } catch (err) {
+        console.error("Firestore save error:", err);
+        setSyncStatus("保存エラー", "err");
+        if (targetStatusEl && document.body.contains(targetStatusEl)) {
+          targetStatusEl.textContent = "保存失敗（再試行してください）";
+          targetStatusEl.className = "text-xs font-medium text-red-600";
+        }
+      }
+    }
+
+    function saveStateDebounced(delay = 350, statusEl = null) {
+      if (statusEl) {
+        activeSaveStatusEl = statusEl;
+        statusEl.textContent = "保存中...";
+        statusEl.className = "text-xs font-medium text-amber-600";
+      }
+      clearTimeout(saveDebounceTimer);
+      saveDebounceTimer = setTimeout(() => {
+        executeSave(statusEl);
+      }, delay);
+    }
+
+    function flushSaveNow(statusEl = null) {
+      clearTimeout(saveDebounceTimer);
+      executeSave(statusEl);
+    }
+
+    // テキスト入力欄のインメモリ更新＆1000msデバウンス保存（再描画は一切しない）
+    function triggerAutosaveField(el, isBlur = false) {
+      const kind = el.dataset.autosave;
+      let statusEl = null;
+
+      if (kind === "shiori") {
+        state.shiori = el.value;
+        statusEl = document.getElementById("focus-shiori-status");
+      } else if (kind === "class-unit") {
+        const cls = state.classes.find((c) => c.id === el.dataset.classId);
+        if (cls) cls.unit = el.value;
+        statusEl = document.getElementById(`cls-status-${el.dataset.classId}`);
+      } else if (kind === "class-memo") {
+        const cls = state.classes.find((c) => c.id === el.dataset.classId);
+        if (cls) cls.memo = el.value;
+        statusEl = document.getElementById(`cls-status-${el.dataset.classId}`);
+      } else if (kind === "reflection") {
+        const ds = document.getElementById("reflection-date-picker").value || getTodayStr();
+        state.reflections[ds] = el.value;
+        statusEl = document.getElementById("reflection-save-status");
+      }
+
+      if (isBlur) {
+        flushSaveNow(statusEl);
+        return;
+      }
+
+      if (statusEl) {
+        statusEl.textContent = "保存中...";
+        statusEl.className = "text-xs font-medium text-amber-600";
+      }
+
+      if (isComposing) return;
+      saveStateDebounced(1000, statusEl);
     }
 
     // =========================================================================
-    // タブ切り替え
+    // タスクの並び替え・編集・完了ロジック（全タブ共通）
+    // =========================================================================
+    function getActiveTasks() {
+      return state.tasks.filter((t) => !t.completed);
+    }
+
+    function getCompletedTasks() {
+      return state.tasks.filter((t) => t.completed);
+    }
+
+    // 指定した2つのタスクを state.tasks 配列内で入れ替える
+    function swapTasksById(idA, idB) {
+      const idxA = state.tasks.findIndex((t) => t.id === idA);
+      const idxB = state.tasks.findIndex((t) => t.id === idB);
+      if (idxA === -1 || idxB === -1 || idxA === idxB) return false;
+      const temp = state.tasks[idxA];
+      state.tasks[idxA] = state.tasks[idxB];
+      state.tasks[idxB] = temp;
+
+      // 先頭の未完了タスクを「今やること」に同期
+      const topTask = getActiveTasks()[0];
+      state.currentFocusId = topTask ? topTask.id : null;
+      return true;
+    }
+
+    // 指定タスクを未完了リストの最優先（一番上）へ移動する
+    function moveTaskToTop(taskId) {
+      const idx = state.tasks.findIndex((t) => t.id === taskId);
+      if (idx === -1) return;
+      const [target] = state.tasks.splice(idx, 1);
+      target.completed = false;
+      state.tasks.unshift(target);
+      state.currentFocusId = target.id;
+      saveStateDebounced();
+      renderAll();
+      showToast(`「${target.title}」を最優先（今やること）に移動しました`);
+    }
+
+    // 編集モーダルを開く
+    function openEditTaskModal(taskId) {
+      const task = state.tasks.find((t) => t.id === taskId);
+      if (!task) return;
+      document.getElementById("edit-task-id").value = task.id;
+      document.getElementById("edit-task-title").value = task.title || "";
+      document.getElementById("edit-task-cat").value = normalizeCategory(task.category);
+      document.getElementById("edit-task-date").value = task.date || "";
+      document.getElementById("edit-task-memo").value = task.memo || task.bookmark || "";
+      document.getElementById("modal-edit-task").classList.remove("hidden");
+      document.getElementById("edit-task-title").focus();
+    }
+
+    // タスク完了処理
+    function completeTask(taskId) {
+      const task = state.tasks.find((t) => t.id === taskId);
+      if (!task) return;
+      task.completed = true;
+      const now = new Date();
+      const todayStr = toDateStr(now);
+      const timeStr = `${pad2(now.getHours())}:${pad2(now.getMinutes())}`;
+      task.completedDate = todayStr;
+      task.completedTime = timeStr;
+
+      state.completedLogs.unshift({
+        id: uid(),
+        taskId: task.id,
+        title: task.title,
+        category: normalizeCategory(task.category),
+        memo: task.memo || task.bookmark || "",
+        date: todayStr,
+        time: timeStr
+      });
+
+      const nextTop = getActiveTasks()[0];
+      state.currentFocusId = nextTop ? nextTop.id : null;
+
+      saveStateDebounced();
+      renderAll();
+      showToast(`✅「${task.title}」を完了しました！`);
+    }
+
+    // 完了済みタスクを未完了に戻す
+    function uncompleteTask(taskId) {
+      const task = state.tasks.find((t) => t.id === taskId);
+      if (!task) return;
+      task.completed = false;
+      const top = getActiveTasks()[0];
+      state.currentFocusId = top ? top.id : null;
+      saveStateDebounced();
+      renderAll();
+      showToast(`「${task.title}」を未完了リストに戻しました`);
+    }
+
+    // タスク削除
+    function deleteTask(taskId) {
+      const target = state.tasks.find((t) => t.id === taskId);
+      state.tasks = state.tasks.filter((t) => t.id !== taskId);
+      const top = getActiveTasks()[0];
+      state.currentFocusId = top ? top.id : null;
+      saveStateDebounced();
+      renderAll();
+      if (target) showToast(`「${target.title}」を削除しました`);
+    }
+
+    // =========================================================================
+    // タブ切り替え・全体描画
     // =========================================================================
     function switchTab(tabName) {
       activeTab = tabName;
@@ -777,18 +1258,15 @@
       if (target) target.classList.remove("hidden");
 
       document.querySelectorAll(".nav-btn-pc").forEach((b) => {
-        b.classList.toggle("active-nav-pc", b.dataset.tab === tabName);
+        b.classList.toggle("nav-active-pc", b.dataset.tab === tabName);
       });
       document.querySelectorAll(".nav-btn-sp").forEach((b) => {
-        b.classList.toggle("active-nav-sp", b.dataset.tab === tabName);
+        b.classList.toggle("nav-active-sp", b.dataset.tab === tabName);
       });
 
       renderAll();
     }
 
-    // =========================================================================
-    // 全体レンダリング
-    // =========================================================================
     function renderAll() {
       renderFocus();
       renderTasks();
@@ -798,44 +1276,33 @@
     }
 
     // =========================================================================
-    // 1. 今やること（フォーカス画面）の描画
+    // 1. 今やること（Focus）
     // =========================================================================
     function renderFocus() {
-      // ★ バグ対策1：今日の日付を確実に計算して表示
       const todayEl = document.getElementById("focus-today-date");
       if (todayEl) {
         todayEl.textContent = formatJapaneseDate(new Date());
       }
 
-      // 一時停止バナー
-      const pausedBanner = document.getElementById("paused-task-banner");
-      const pausedTask = state.tasks.find((t) => t.id === state.pausedFocusId && !t.completed);
-      if (pausedTask) {
-        pausedBanner.classList.remove("hidden");
-        document.getElementById("paused-task-title").textContent = pausedTask.title;
-        document.getElementById("paused-task-bookmark").textContent = pausedTask.bookmark
-          ? `しおり：${pausedTask.bookmark}`
-          : "しおり未記入";
-      } else {
-        pausedBanner.classList.add("hidden");
+      // しおりメモ欄（フォーカス中は値を上書きしない）
+      const shioriInput = document.getElementById("focus-shiori-input");
+      if (shioriInput && document.activeElement !== shioriInput) {
+        shioriInput.value = state.shiori || "";
       }
 
-      // 現在のフォーカスタスク
       const container = document.getElementById("focus-card-container");
-      let focusTask = state.tasks.find((t) => t.id === state.currentFocusId && !t.completed);
-      if (!focusTask) {
-        focusTask = state.tasks.find((t) => !t.completed) || null;
-        state.currentFocusId = focusTask ? focusTask.id : null;
-      }
+      const activeTasks = getActiveTasks();
+      const focusTask = activeTasks[0] || null;
+      state.currentFocusId = focusTask ? focusTask.id : null;
 
       if (!focusTask) {
         container.innerHTML = `
           <div class="bg-white rounded-3xl border border-slate-200 p-8 text-center shadow-sm space-y-3">
             <div class="text-4xl">🎉</div>
-            <h3 class="text-lg font-bold text-slate-800">今やるタスクはありません</h3>
-            <p class="text-sm text-slate-500">「タスク一覧」や「テンプレート」から次の1つを選んで始めましょう。</p>
+            <h3 class="text-lg font-bold text-slate-800">今取り組むタスクはありません</h3>
+            <p class="text-sm text-slate-500">「タスク一覧」や下の「突発対応クイック追加」から次のタスクを追加しましょう。</p>
             <button type="button" id="btn-go-tasks-empty"
-              class="mt-2 px-5 py-2.5 rounded-xl bg-blue-600 text-white font-bold text-sm">
+              class="mt-2 px-5 py-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm transition">
               タスク一覧を開く
             </button>
           </div>
@@ -845,232 +1312,285 @@
         return;
       }
 
-      const isUrgent = focusTask.category === "urgent";
-      const badgeClass = isUrgent ? "bg-orange-100 text-orange-800" : "bg-blue-100 text-blue-800";
-      const badgeLabel = isUrgent ? "⚡ 緊急・割り込み" : "🎯 じっくり集中";
+      const meta = getCategoryMeta(focusTask.category);
+      const borderClass = focusTask.category === "interrupt" ? "border-amber-400" : "border-teal-500";
+      const hasNextTask = activeTasks.length >= 2;
+      const nextTask = hasNextTask ? activeTasks[1] : null;
 
-      const stepsHtml = (focusTask.steps || []).map((st) => `
-        <div class="flex items-center gap-3 p-2.5 rounded-xl bg-slate-50 border border-slate-200">
-          <input type="checkbox" data-step-toggle="${escapeHtml(st.id)}" ${st.done ? "checked" : ""}
-            class="w-5 h-5 rounded text-blue-600 cursor-pointer">
-          <span class="flex-1 text-sm ${st.done ? "line-through text-slate-400" : "text-slate-800"}">${escapeHtml(st.text)}</span>
-          <button type="button" data-step-del="${escapeHtml(st.id)}" class="text-xs text-slate-400 hover:text-red-500 px-1.5">✕</button>
+      const photosHtml = (focusTask.photos || []).length ? `
+        <div class="flex flex-wrap gap-2">
+          ${focusTask.photos.map((src, idx) => `
+            <img src="${src}" alt="添付写真${idx + 1}" data-zoom-src="${idx}"
+              class="w-24 h-24 object-cover rounded-xl border border-slate-200 cursor-pointer hover:opacity-90" />
+          `).join("")}
         </div>
-      `).join("");
+      ` : "";
 
-      const photoHtml = focusTask.photo ? `
-        <div class="pt-2">
-          <img src="${focusTask.photo}" alt="添付写真" data-zoom-photo="true"
-            class="w-28 h-28 object-cover rounded-xl border border-slate-200 cursor-pointer hover:opacity-90">
+      const memoHtml = focusTask.memo ? `
+        <div class="bg-slate-50 rounded-xl border border-slate-200 p-3.5 text-sm text-slate-700 leading-relaxed whitespace-pre-wrap break-words">
+          <span class="font-bold text-slate-500 text-xs block mb-1">📝 補足メモ</span>${escapeHtml(focusTask.memo)}
         </div>
       ` : "";
 
       container.innerHTML = `
-        <div class="bg-white rounded-3xl border-2 ${isUrgent ? "border-orange-300" : "border-blue-200"} p-5 sm:p-7 shadow-sm space-y-6">
-          <div class="flex flex-wrap items-start justify-between gap-3">
-            <div class="space-y-2">
-              <div class="flex items-center gap-2">
-                <span class="px-3 py-1 rounded-full text-xs font-bold ${badgeClass}">${badgeLabel}</span>
-                ${focusTask.date ? `<span class="text-xs text-slate-500 font-medium">予定日: ${escapeHtml(focusTask.date)}</span>` : ""}
-              </div>
-              <h3 class="text-xl sm:text-2xl font-bold text-slate-900 leading-snug">${escapeHtml(focusTask.title)}</h3>
+        <div class="bg-white rounded-3xl border-2 ${borderClass} p-5 sm:p-7 shadow-sm space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-teal-600 text-white">🎯 最優先タスク（#1）</span>
+              <span class="px-3 py-1 rounded-full text-xs font-bold ${meta.badge}">${escapeHtml(meta.label)}</span>
+              ${focusTask.date ? `<span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs text-slate-600 font-semibold">📅 ${escapeHtml(focusTask.date)}</span>` : ""}
             </div>
+            <span class="text-xs text-slate-400 font-medium">残り未完了: ${activeTasks.length}件</span>
+          </div>
+
+          <h3 class="text-xl sm:text-2xl font-bold text-slate-900 leading-snug break-words">${escapeHtml(focusTask.title)}</h3>
+
+          ${memoHtml}
+          ${photosHtml}
+
+          <!-- メイン操作ボタン（完了・編集・スキップ） -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
             <button type="button" id="btn-complete-focus"
-              class="px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white font-bold text-base shadow-sm transition shrink-0">
-              ✓ 完了にする
+              class="sm:col-span-1 py-3.5 px-4 rounded-2xl bg-teal-600 hover:bg-teal-700 active:bg-teal-800 text-white font-bold text-sm sm:text-base shadow-sm transition">
+              ✅ 完了にする
+            </button>
+            <button type="button" id="btn-edit-focus"
+              class="py-3.5 px-4 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm transition">
+              ✏️ 編集する
+            </button>
+            <button type="button" id="btn-skip-focus" ${hasNextTask ? "" : "disabled"}
+              class="py-3.5 px-4 rounded-2xl border border-slate-300 font-bold text-sm transition ${hasNextTask ? "bg-white hover:bg-slate-50 text-slate-700" : "bg-slate-50 text-slate-300 cursor-not-allowed"}">
+              ⏭ 次のタスクへスキップ
             </button>
           </div>
 
-          ${photoHtml}
-
-          <!-- しおりメモ -->
-          <div class="bg-amber-50/70 rounded-2xl border border-amber-200 p-4 space-y-2">
-            <label for="focus-bookmark-input" class="block text-xs font-bold text-amber-900">
-              🔖 しおりメモ（ここまで終わった ／ 次はここから）※自動保存
-            </label>
-            <textarea id="focus-bookmark-input" rows="2"
-              class="w-full p-3 rounded-xl border border-amber-200 bg-white focus:outline-none focus:ring-2 focus:ring-amber-400 text-sm"
-              placeholder="例：15人分まで採点完了。次は出席番号16番から。">${escapeHtml(focusTask.bookmark || "")}</textarea>
-          </div>
-
-          <!-- 小さな手順チェックリスト -->
-          <div class="space-y-3">
-            <div class="text-sm font-bold text-slate-700">小さな手順（次の一歩）</div>
-            <div class="space-y-2">${stepsHtml || `<p class="text-xs text-slate-400">手順はまだありません。下から細かく分解できます。</p>`}</div>
-            <div class="flex gap-2">
-              <input id="new-step-input" type="text"
-                class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-                placeholder="手順を追加（例：プリントを35部印刷する）">
-              <button type="button" id="btn-add-step"
-                class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-bold text-sm shrink-0">
-                追加
-              </button>
+          ${nextTask ? `
+            <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2 text-xs text-slate-500">
+              <span class="truncate">次（#2）: <strong class="text-slate-700">${escapeHtml(nextTask.title)}</strong></span>
+              <button type="button" id="btn-go-tasks-link" class="text-teal-700 font-bold hover:underline shrink-0">一覧で並び替え →</button>
             </div>
-          </div>
+          ` : ""}
         </div>
       `;
 
-      // イベント登録
       document.getElementById("btn-complete-focus").addEventListener("click", () => completeTask(focusTask.id));
+      document.getElementById("btn-edit-focus").addEventListener("click", () => openEditTaskModal(focusTask.id));
 
-      const bmInput = document.getElementById("focus-bookmark-input");
-      bmInput.addEventListener("input", (e) => {
-        focusTask.bookmark = e.target.value;
-        saveState();
-      });
-
-      const addStep = () => {
-        const inp = document.getElementById("new-step-input");
-        const val = inp.value.trim();
-        if (!val) return;
-        focusTask.steps = focusTask.steps || [];
-        focusTask.steps.push({ id: uid(), text: val, done: false });
-        saveState();
-        renderFocus();
-      };
-      document.getElementById("btn-add-step").addEventListener("click", addStep);
-      document.getElementById("new-step-input").addEventListener("keydown", (e) => {
-        if (e.key === "Enter") addStep();
-      });
-
-      container.querySelectorAll("[data-step-toggle]").forEach((cb) => {
-        cb.addEventListener("change", () => {
-          const st = focusTask.steps.find((s) => s.id === cb.dataset.stepToggle);
-          if (st) {
-            st.done = cb.checked;
-            saveState();
-            renderFocus();
+      const skipBtn = document.getElementById("btn-skip-focus");
+      if (skipBtn && hasNextTask) {
+        skipBtn.addEventListener("click", () => {
+          if (swapTasksById(focusTask.id, nextTask.id)) {
+            saveStateDebounced();
+            renderAll();
+            showToast(`「${nextTask.title}」を先頭に切り替えました`);
           }
         });
-      });
+      }
 
-      container.querySelectorAll("[data-step-del]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          focusTask.steps = focusTask.steps.filter((s) => s.id !== btn.dataset.stepDel);
-          saveState();
-          renderFocus();
+      const goLink = document.getElementById("btn-go-tasks-link");
+      if (goLink) goLink.addEventListener("click", () => switchTab("tasks"));
+
+      container.querySelectorAll("[data-zoom-src]").forEach((img) => {
+        img.addEventListener("click", () => {
+          const idx = Number(img.dataset.zoomSrc);
+          if (focusTask.photos[idx]) openPhotoModal(focusTask.photos[idx]);
         });
       });
-
-      const zoomImg = container.querySelector("[data-zoom-photo]");
-      if (zoomImg) {
-        zoomImg.addEventListener("click", () => openPhotoModal(focusTask.photo));
-      }
-    }
-
-    function completeTask(taskId) {
-      const task = state.tasks.find((t) => t.id === taskId);
-      if (!task) return;
-      task.completed = true;
-      const now = new Date();
-      state.completedLogs.unshift({
-        id: uid(),
-        title: task.title,
-        category: task.category,
-        date: toDateStr(now),
-        time: `${pad2(now.getHours())}:${pad2(now.getMinutes())}`
-      });
-
-      // 割り込み完了時に一時停止していた元のタスクへ自動復帰
-      if (state.currentFocusId === taskId) {
-        if (state.pausedFocusId) {
-          state.currentFocusId = state.pausedFocusId;
-          state.pausedFocusId = null;
-          showToast("完了！元の作業に自動で戻りました");
-        } else {
-          state.currentFocusId = null;
-          showToast("タスクを完了しました！");
-        }
-      } else {
-        showToast("タスクを完了しました！");
-      }
-
-      saveState();
-      renderAll();
     }
 
     // =========================================================================
-    // 2. タスク一覧の描画
+    // 2. タスク一覧（Tasks：上下並び替え ▲/▼・最優先へ・編集機能付き）
     // =========================================================================
     function renderTasks() {
-      const activeTasks = state.tasks.filter((t) => !t.completed);
-      const urgentTasks = activeTasks.filter((t) => t.category === "urgent");
-      const focusTasks = activeTasks.filter((t) => t.category !== "urgent");
+      const allActive = getActiveTasks();
+      const completedTasks = getCompletedTasks();
 
-      document.getElementById("count-urgent").textContent = urgentTasks.length;
-      document.getElementById("count-focus").textContent = focusTasks.length;
+      document.getElementById("active-tasks-count").textContent = `${allActive.length}件`;
+      document.getElementById("completed-tasks-count").textContent = `${completedTasks.length}件`;
 
-      const buildCard = (t) => {
-        const isCurrent = state.currentFocusId === t.id;
-        return `
-          <div class="bg-white rounded-2xl border ${isCurrent ? "border-blue-500 ring-2 ring-blue-100" : "border-slate-200"} p-4 shadow-sm space-y-3">
-            <div class="flex items-start justify-between gap-2">
-              <div class="space-y-1 flex-1 min-w-0">
-                <div class="font-bold text-slate-900 text-sm sm:text-base break-words">${escapeHtml(t.title)}</div>
-                <div class="flex flex-wrap items-center gap-2 text-xs text-slate-500">
-                  ${t.date ? `<span>📅 ${escapeHtml(t.date)}</span>` : ""}
-                  ${isCurrent ? `<span class="text-blue-600 font-bold">● 今取り組み中</span>` : ""}
+      const filtered = taskFilter === "all"
+        ? allActive
+        : allActive.filter((t) => normalizeCategory(t.category) === taskFilter);
+
+      const wrap = document.getElementById("tasks-list-container");
+      if (!filtered.length) {
+        wrap.innerHTML = `<div class="p-6 rounded-2xl bg-white border border-slate-200 text-slate-400 text-sm text-center">該当する未完了タスクはありません</div>`;
+      } else {
+        wrap.innerHTML = filtered.map((t, index) => {
+          const meta = getCategoryMeta(t.category);
+          const globalRank = allActive.findIndex((x) => x.id === t.id);
+          const isTopPriority = globalRank === 0;
+          const isFirst = index === 0;
+          const isLast = index === filtered.length - 1;
+
+          return `
+            <div class="bg-white rounded-2xl border-2 ${isTopPriority ? "border-teal-500 ring-2 ring-teal-50" : "border-slate-200"} p-4 shadow-sm transition">
+              <div class="flex items-stretch gap-3">
+                <!-- 左側：上下並び替えボタン（▲ / ▼） -->
+                <div class="flex flex-col justify-center gap-1.5 shrink-0">
+                  <button type="button" data-move-up="${escapeHtml(t.id)}" ${isFirst ? "disabled" : ""}
+                    title="1つ上へ移動"
+                    class="w-10 h-10 rounded-xl border font-bold text-sm flex items-center justify-center transition ${isFirst ? "border-slate-100 bg-slate-50 text-slate-300 cursor-not-allowed" : "border-slate-300 bg-white hover:bg-teal-50 hover:border-teal-400 text-slate-700 active:scale-95"}">
+                    ▲
+                  </button>
+                  <button type="button" data-move-down="${escapeHtml(t.id)}" ${isLast ? "disabled" : ""}
+                    title="1つ下へ移動"
+                    class="w-10 h-10 rounded-xl border font-bold text-sm flex items-center justify-center transition ${isLast ? "border-slate-100 bg-slate-50 text-slate-300 cursor-not-allowed" : "border-slate-300 bg-white hover:bg-teal-50 hover:border-teal-400 text-slate-700 active:scale-95"}">
+                    ▼
+                  </button>
+                </div>
+
+                <!-- 右側：タスク内容＆アクションボタン -->
+                <div class="flex-1 min-w-0 space-y-2.5">
+                  <div class="flex items-start justify-between gap-2">
+                    <div class="space-y-1.5 flex-1 min-w-0">
+                      <div class="flex flex-wrap items-center gap-1.5">
+                        ${isTopPriority
+                          ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-teal-600 text-white">🎯 #1 今やること</span>`
+                          : `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600">#${globalRank + 1}</span>`}
+                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${meta.badge}">${escapeHtml(meta.short)}</span>
+                        ${t.date ? `<span class="px-2 py-0.5 rounded-md bg-slate-100 text-[11px] font-semibold text-slate-600">📅 ${escapeHtml(t.date)}</span>` : ""}
+                      </div>
+                      <div class="font-bold text-slate-900 text-base leading-snug break-words">${escapeHtml(t.title)}</div>
+                      ${t.memo ? `<div class="text-xs text-slate-600 bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-100 break-words">📝 ${escapeHtml(t.memo)}</div>` : ""}
+                    </div>
+                    ${(t.photos && t.photos.length) ? `<img src="${t.photos[0]}" data-zoom-task="${escapeHtml(t.id)}" alt="添付" class="w-14 h-14 rounded-xl object-cover border border-slate-200 cursor-pointer shrink-0" />` : ""}
+                  </div>
+
+                  <!-- 操作ボタン群 -->
+                  <div class="flex flex-wrap items-center gap-2 pt-1">
+                    <button type="button" data-done-task="${escapeHtml(t.id)}"
+                      class="px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs shadow-sm transition">
+                      ✅ 完了
+                    </button>
+                    <button type="button" data-edit-task="${escapeHtml(t.id)}"
+                      class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs transition">
+                      ✏️ 編集
+                    </button>
+                    ${!isTopPriority ? `
+                      <button type="button" data-pin-top="${escapeHtml(t.id)}"
+                        class="px-3.5 py-2 rounded-xl bg-teal-50 hover:bg-teal-100 border border-teal-200 text-teal-800 font-bold text-xs transition">
+                        📌 最優先へ
+                      </button>
+                    ` : ""}
+                    <button type="button" data-del-task="${escapeHtml(t.id)}"
+                      class="ml-auto px-3 py-2 rounded-xl text-slate-400 hover:text-red-600 hover:bg-red-50 text-xs font-semibold transition">
+                      削除
+                    </button>
+                  </div>
                 </div>
               </div>
-              ${t.photo ? `<img src="${t.photo}" data-zoom-id="${escapeHtml(t.id)}" alt="添付" class="w-12 h-12 rounded-lg object-cover border border-slate-200 cursor-pointer shrink-0">` : ""}
             </div>
-            <div class="flex flex-wrap gap-2 pt-1">
-              <button type="button" data-set-focus="${escapeHtml(t.id)}"
-                class="px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 font-bold text-xs transition">
-                🎯 今やることにセット
-              </button>
-              <button type="button" data-done-task="${escapeHtml(t.id)}"
-                class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-bold text-xs transition">
-                ✓ 完了
-              </button>
-              <button type="button" data-del-task="${escapeHtml(t.id)}"
-                class="ml-auto px-2.5 py-1.5 rounded-xl text-slate-400 hover:text-red-600 hover:bg-red-50 text-xs font-medium transition">
-                削除
-              </button>
-            </div>
-          </div>
-        `;
-      };
+          `;
+        }).join("");
 
-      const urgentEl = document.getElementById("list-urgent");
-      const focusEl = document.getElementById("list-focus");
-      urgentEl.innerHTML = urgentTasks.length ? urgentTasks.map(buildCard).join("") : `<div class="p-4 rounded-2xl bg-slate-100 text-slate-400 text-sm text-center">緊急タスクはありません</div>`;
-      focusEl.innerHTML = focusTasks.length ? focusTasks.map(buildCard).join("") : `<div class="p-4 rounded-2xl bg-slate-100 text-slate-400 text-sm text-center">じっくりタスクはありません</div>`;
-
-      [urgentEl, focusEl].forEach((wrap) => {
-        wrap.querySelectorAll("[data-set-focus]").forEach((btn) => {
+        // 上へ移動（▲）
+        wrap.querySelectorAll("[data-move-up]").forEach((btn) => {
           btn.addEventListener("click", () => {
-            state.currentFocusId = btn.dataset.setFocus;
-            saveState();
-            switchTab("focus");
-            showToast("「今やること」にセットしました");
+            const id = btn.dataset.moveUp;
+            const idx = filtered.findIndex((x) => x.id === id);
+            if (idx > 0) {
+              const prevTask = filtered[idx - 1];
+              if (swapTasksById(id, prevTask.id)) {
+                saveStateDebounced();
+                renderAll();
+                const isNowTop = getActiveTasks()[0]?.id === id;
+                if (isNowTop) {
+                  showToast("一番上に移動し、「今やること」にセットしました");
+                }
+              }
+            }
           });
         });
+
+        // 下へ移動（▼）
+        wrap.querySelectorAll("[data-move-down]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.dataset.moveDown;
+            const idx = filtered.findIndex((x) => x.id === id);
+            if (idx !== -1 && idx < filtered.length - 1) {
+              const nextTask = filtered[idx + 1];
+              if (swapTasksById(id, nextTask.id)) {
+                saveStateDebounced();
+                renderAll();
+              }
+            }
+          });
+        });
+
+        // 最優先へ（📌）
+        wrap.querySelectorAll("[data-pin-top]").forEach((btn) => {
+          btn.addEventListener("click", () => moveTaskToTop(btn.dataset.pinTop));
+        });
+
+        // 編集（✏️）
+        wrap.querySelectorAll("[data-edit-task]").forEach((btn) => {
+          btn.addEventListener("click", () => openEditTaskModal(btn.dataset.editTask));
+        });
+
+        // 完了（✅）
         wrap.querySelectorAll("[data-done-task]").forEach((btn) => {
           btn.addEventListener("click", () => completeTask(btn.dataset.doneTask));
         });
+
+        // 削除
         wrap.querySelectorAll("[data-del-task]").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const id = btn.dataset.delTask;
-            state.tasks = state.tasks.filter((t) => t.id !== id);
-            if (state.currentFocusId === id) state.currentFocusId = null;
-            if (state.pausedFocusId === id) state.pausedFocusId = null;
-            saveState();
-            renderAll();
-            showToast("タスクを削除しました");
-          });
+          btn.addEventListener("click", () => deleteTask(btn.dataset.delTask));
         });
-        wrap.querySelectorAll("[data-zoom-id]").forEach((img) => {
+
+        // 写真拡大
+        wrap.querySelectorAll("[data-zoom-task]").forEach((img) => {
           img.addEventListener("click", () => {
-            const t = state.tasks.find((x) => x.id === img.dataset.zoomId);
-            if (t && t.photo) openPhotoModal(t.photo);
+            const t = state.tasks.find((x) => x.id === img.dataset.zoomTask);
+            if (t && t.photos && t.photos[0]) openPhotoModal(t.photos[0]);
           });
         });
-      });
+      }
+
+      // 完了済みタスク一覧の描画
+      const compWrap = document.getElementById("completed-tasks-container");
+      compWrap.classList.toggle("hidden", !showCompletedTasks);
+      document.getElementById("completed-toggle-arrow").textContent = showCompletedTasks ? "▲ 閉じる" : "▼ 表示する";
+
+      if (!completedTasks.length) {
+        compWrap.innerHTML = `<div class="text-xs text-slate-400 text-center py-3">完了済みのタスクはまだありません</div>`;
+      } else {
+        compWrap.innerHTML = completedTasks.map((t) => {
+          const meta = getCategoryMeta(t.category);
+          return `
+            <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${meta.badge}">${escapeHtml(meta.short)}</span>
+                  <span class="text-sm text-slate-500 line-through truncate">${escapeHtml(t.title)}</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" data-restore-task="${escapeHtml(t.id)}"
+                  class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 hover:bg-teal-50 text-slate-700 font-bold text-xs transition">
+                  ↩️ 未完了に戻す
+                </button>
+                <button type="button" data-del-comp="${escapeHtml(t.id)}"
+                  class="px-2.5 py-1.5 rounded-lg text-slate-400 hover:text-red-600 text-xs">
+                  削除
+                </button>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        compWrap.querySelectorAll("[data-restore-task]").forEach((btn) => {
+          btn.addEventListener("click", () => uncompleteTask(btn.dataset.restoreTask));
+        });
+
+        compWrap.querySelectorAll("[data-del-comp]").forEach((btn) => {
+          btn.addEventListener("click", () => deleteTask(btn.dataset.delComp));
+        });
+      }
     }
 
     // =========================================================================
-    // 3. 予定カレンダーの描画（★ バグ対策2：getMonth() を正しく使用）
+    // 3. カレンダー（2週間＆月間 + 選択日のタスク一覧・追加・編集・完了）
     // =========================================================================
     function renderCalendar() {
       const container = document.getElementById("calendar-grid-container");
@@ -1079,7 +1599,7 @@
       const weekdays = ["月", "火", "水", "木", "金", "土", "日"];
 
       const tasksByDate = {};
-      state.tasks.filter((t) => !t.completed && t.date).forEach((t) => {
+      getActiveTasks().filter((t) => t.date).forEach((t) => {
         if (!tasksByDate[t.date]) tasksByDate[t.date] = [];
         tasksByDate[t.date].push(t);
       });
@@ -1087,21 +1607,30 @@
       const buildCell = (d, isOutsideMonth = false) => {
         const ds = toDateStr(d);
         const isToday = ds === todayStr;
+        const isSelected = ds === selectedCalDate;
         const dayTasks = tasksByDate[ds] || [];
-        const itemsHtml = dayTasks.slice(0, 3).map((t) => `
-          <div class="text-[11px] leading-tight px-1.5 py-1 rounded-md truncate ${t.category === "urgent" ? "bg-orange-100 text-orange-800" : "bg-blue-100 text-blue-800"}">
-            ${escapeHtml(t.title)}
-          </div>
-        `).join("");
+        const itemsHtml = dayTasks.slice(0, 3).map((t) => {
+          const meta = getCategoryMeta(t.category);
+          return `<div class="text-[11px] leading-tight px-1.5 py-0.5 rounded truncate ${meta.pill}">${escapeHtml(t.title)}</div>`;
+        }).join("");
         const moreHtml = dayTasks.length > 3 ? `<div class="text-[10px] text-slate-500 font-bold pl-1">+他${dayTasks.length - 3}件</div>` : "";
+
+        const ringCls = isSelected
+          ? "border-teal-600 ring-2 ring-teal-200 bg-teal-50/40"
+          : isToday
+            ? "border-teal-300 bg-teal-50/20"
+            : isOutsideMonth
+              ? "bg-slate-50 border-slate-100 text-slate-400"
+              : "bg-white border-slate-200";
 
         return `
           <div data-cal-date="${ds}"
-            class="min-h-[88px] sm:min-h-[104px] p-1.5 sm:p-2 rounded-xl border cursor-pointer transition hover:border-blue-400 flex flex-col gap-1 ${isToday ? "bg-blue-50/70 border-blue-400 ring-1 ring-blue-300" : isOutsideMonth ? "bg-slate-50 border-slate-100 text-slate-400" : "bg-white border-slate-200"}">
+            class="min-h-[84px] sm:min-h-[100px] p-1.5 sm:p-2 rounded-xl border cursor-pointer transition hover:border-teal-400 flex flex-col gap-1 ${ringCls}">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-bold ${isToday ? "bg-blue-600 text-white px-1.5 py-0.5 rounded-md" : ""}">
+              <span class="text-xs font-bold ${isToday ? "bg-teal-600 text-white px-1.5 py-0.5 rounded-md" : ""}">
                 ${d.getMonth() + 1}/${d.getDate()}
               </span>
+              ${dayTasks.length ? `<span class="text-[10px] font-bold text-teal-700 bg-teal-50 px-1.5 rounded">${dayTasks.length}件</span>` : ""}
             </div>
             <div class="space-y-1 flex-1 overflow-hidden">${itemsHtml}${moreHtml}</div>
           </div>
@@ -1109,11 +1638,7 @@
       };
 
       if (calendarMode === "2w") {
-        // 2週間表示（今週と来週の上下2段）
         const mon1 = getMondayOfWeek(calendarAnchorDate);
-        const sun1 = new Date(mon1);
-        sun1.setDate(mon1.getDate() + 6);
-
         const mon2 = new Date(mon1);
         mon2.setDate(mon1.getDate() + 7);
         const sun2 = new Date(mon2);
@@ -1140,15 +1665,14 @@
         };
 
         container.innerHTML = `
-          <div class="space-y-5 overflow-x-auto">
+          <div class="overflow-x-auto">
             <div class="min-w-[540px] space-y-5">
-              ${buildWeekRow(mon1, "1週目")}
-              ${buildWeekRow(mon2, "2週目")}
+              ${buildWeekRow(mon1, "1週目（今週）")}
+              ${buildWeekRow(mon2, "2週目（来週）")}
             </div>
           </div>
         `;
       } else {
-        // 月間表示
         const year = calendarAnchorDate.getFullYear();
         const month = calendarAnchorDate.getMonth();
         headerLabel.textContent = `${year}年 ${month + 1}月`;
@@ -1172,33 +1696,78 @@
         `;
       }
 
-      // 日付クリックでタスク追加モーダルを開く
       container.querySelectorAll("[data-cal-date]").forEach((cell) => {
         cell.addEventListener("click", () => {
-          calModalTargetDate = cell.dataset.calDate;
-          document.getElementById("cal-modal-date-label").textContent = calModalTargetDate;
-          document.getElementById("cal-modal-title").value = "";
-          document.getElementById("modal-cal-add").classList.remove("hidden");
-          document.getElementById("cal-modal-title").focus();
+          selectedCalDate = cell.dataset.calDate;
+          renderCalendar();
         });
       });
+
+      // 選択中の日付のタスク一覧を描画
+      document.getElementById("cal-selected-date-title").textContent = `📌 ${selectedCalDate} の予定・タスク`;
+      const dayListEl = document.getElementById("cal-selected-tasks-list");
+      const dayTasks = tasksByDate[selectedCalDate] || [];
+      if (!dayTasks.length) {
+        dayListEl.innerHTML = `<div class="text-sm text-slate-400 py-2">この日の予定・タスクはまだありません。</div>`;
+      } else {
+        dayListEl.innerHTML = dayTasks.map((t) => {
+          const meta = getCategoryMeta(t.category);
+          return `
+            <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="flex-1 min-w-[180px] space-y-1">
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded-full text-[11px] font-bold shrink-0 ${meta.badge}">${escapeHtml(meta.short)}</span>
+                  <span class="text-sm font-bold text-slate-800 break-words">${escapeHtml(t.title)}</span>
+                </div>
+                ${t.memo ? `<div class="text-xs text-slate-500 pl-1">📝 ${escapeHtml(t.memo)}</div>` : ""}
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" data-cal-done="${escapeHtml(t.id)}"
+                  class="px-3 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold">
+                  ✅ 完了
+                </button>
+                <button type="button" data-cal-edit="${escapeHtml(t.id)}"
+                  class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 text-xs font-bold">
+                  ✏️ 編集
+                </button>
+                <button type="button" data-cal-top="${escapeHtml(t.id)}"
+                  class="px-3 py-1.5 rounded-lg bg-teal-50 hover:bg-teal-100 text-teal-800 text-xs font-bold">
+                  📌 最優先へ
+                </button>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        dayListEl.querySelectorAll("[data-cal-done]").forEach((btn) => {
+          btn.addEventListener("click", () => completeTask(btn.dataset.calDone));
+        });
+        dayListEl.querySelectorAll("[data-cal-edit]").forEach((btn) => {
+          btn.addEventListener("click", () => openEditTaskModal(btn.dataset.calEdit));
+        });
+        dayListEl.querySelectorAll("[data-cal-top]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            moveTaskToTop(btn.dataset.calTop);
+            switchTab("focus");
+          });
+        });
+      }
     }
 
     // =========================================================================
-    // 4. テンプレート・進度の描画（★ バグ対策3：escapeHtmlを正しく評価）
+    // 4. テンプレート（授業進度：入力中に一切再描画しない + escapeHtml安全適用）
     // =========================================================================
-    const STAGES = ["①導入・説明", "②実習・作業中", "③まとめ", "④単元完了"];
-    const QUICK_TAGS = ["次回続きから", "材料・道具補充", "安全注意", "プリント配布"];
+    const STAGES = ["① 導入", "② 制作・実習中", "③ まとめ・評価", "④ 完了"];
+    const QUICK_TAGS = ["次回続きから", "材料・道具補充", "安全注意", "評価・提出物"];
 
     function renderTemplates() {
-      // タブ①：授業進度・実習メモ
       const classWrap = document.getElementById("class-cards-container");
       classWrap.innerHTML = state.classes.map((cls) => {
         const stagesHtml = STAGES.map((st) => {
           const active = cls.stage === st;
           return `
             <button type="button" data-cls-stage="${escapeHtml(cls.id)}" data-stage-val="${escapeHtml(st)}"
-              class="px-2.5 py-1.5 rounded-lg text-xs font-bold border transition ${active ? "bg-blue-600 text-white border-blue-600" : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50"}">
+              class="px-2.5 py-1.5 rounded-lg text-xs font-bold border transition ${active ? "bg-teal-600 text-white border-teal-600" : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50"}">
               ${escapeHtml(st)}
             </button>
           `;
@@ -1215,113 +1784,149 @@
         }).join("");
 
         return `
-          <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-3.5">
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-3.5" data-class-card="${escapeHtml(cls.id)}">
             <div class="flex items-start justify-between gap-2">
               <div>
                 <h3 class="text-lg font-bold text-slate-900">${escapeHtml(cls.name)}</h3>
-                <div class="text-xs font-semibold text-blue-600">${escapeHtml(cls.subject)}</div>
+                <div class="text-xs font-semibold text-teal-600">${escapeHtml(cls.subject)}</div>
               </div>
-              <button type="button" data-del-cls="${escapeHtml(cls.id)}" class="text-xs text-slate-400 hover:text-red-600">削除</button>
+              <div class="flex items-center gap-2">
+                <span id="cls-status-${escapeHtml(cls.id)}" class="text-xs font-medium text-teal-600"></span>
+                <button type="button" data-del-cls="${escapeHtml(cls.id)}" class="text-xs text-slate-400 hover:text-red-600 px-1">削除</button>
+              </div>
             </div>
 
-            <div class="flex flex-wrap gap-1.5">${stagesHtml}</div>
-            <div class="flex flex-wrap gap-1.5">${tagsHtml}</div>
+            <!-- 単元・実習名（入力中に再描画しない） -->
+            <div>
+              <label class="block text-[11px] font-bold text-slate-500 mb-1">単元・実習名</label>
+              <input type="text" data-autosave="class-unit" data-class-id="${escapeHtml(cls.id)}" value="${escapeHtml(cls.unit || "")}"
+                class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"
+                placeholder="例：材料と加工（木工）、調理実習" />
+            </div>
 
-            <div class="flex gap-2">
-              <input type="text" data-cls-memo="${escapeHtml(cls.id)}" value="${escapeHtml(cls.memo || "")}"
-                class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-                placeholder="次回の一言メモ（例：のこぎり点検から）">
-              <button type="button" data-cls-voice="${escapeHtml(cls.id)}" title="音声入力"
-                class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-sm">🎤</button>
+            <!-- 進度チェックボタン -->
+            <div class="space-y-1">
+              <div class="text-[11px] font-bold text-slate-500">進度チェック</div>
+              <div class="flex flex-wrap gap-1.5" data-stage-group="${escapeHtml(cls.id)}">${stagesHtml}</div>
+            </div>
+
+            <!-- 確認タグ -->
+            <div class="flex flex-wrap gap-1.5" data-tag-group="${escapeHtml(cls.id)}">${tagsHtml}</div>
+
+            <!-- 次回一言メモ（入力中に再描画しない） -->
+            <div class="space-y-1">
+              <div class="flex items-center justify-between">
+                <label class="text-[11px] font-bold text-slate-500">次回一言メモ</label>
+                <button type="button" data-cls-voice="${escapeHtml(cls.id)}" title="音声入力"
+                  class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700">
+                  🎤 音声
+                </button>
+              </div>
+              <textarea rows="2" data-autosave="class-memo" data-class-id="${escapeHtml(cls.id)}"
+                class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"
+                placeholder="例：のこぎり点検から開始、3班の木材補充">${escapeHtml(cls.memo || "")}</textarea>
             </div>
 
             <button type="button" data-cls-to-task="${escapeHtml(cls.id)}"
-              class="w-full py-2.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 font-bold text-xs sm:text-sm transition">
-              ＋ この準備をタスクに追加
+              class="w-full py-2.5 rounded-xl bg-teal-50 hover:bg-teal-100 border border-teal-200 text-teal-800 font-bold text-xs sm:text-sm transition">
+              ＋ この授業準備をタスクに追加
             </button>
           </div>
         `;
       }).join("");
 
-      // クラスカードのイベント
+      // 進度チェック（DOMを壊さずスタイルだけ更新）
       classWrap.querySelectorAll("[data-cls-stage]").forEach((btn) => {
         btn.addEventListener("click", () => {
-          const cls = state.classes.find((c) => c.id === btn.dataset.clsStage);
-          if (cls) {
-            cls.stage = btn.dataset.stageVal;
-            saveState();
-            renderTemplates();
+          const cid = btn.dataset.clsStage;
+          const val = btn.dataset.stageVal;
+          const cls = state.classes.find((c) => c.id === cid);
+          if (!cls) return;
+          cls.stage = val;
+          const group = classWrap.querySelector(`[data-stage-group="${cid}"]`);
+          if (group) {
+            group.querySelectorAll("[data-cls-stage]").forEach((b) => {
+              const active = b.dataset.stageVal === val;
+              b.className = `px-2.5 py-1.5 rounded-lg text-xs font-bold border transition ${active ? "bg-teal-600 text-white border-teal-600" : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50"}`;
+            });
           }
+          saveStateDebounced(350, document.getElementById(`cls-status-${cid}`));
         });
       });
 
+      // クイックタグ（DOMを壊さずスタイルだけ更新）
       classWrap.querySelectorAll("[data-cls-tag]").forEach((btn) => {
         btn.addEventListener("click", () => {
-          const cls = state.classes.find((c) => c.id === btn.dataset.clsTag);
-          if (cls) {
-            cls.tags = cls.tags || [];
-            const val = btn.dataset.tagVal;
-            cls.tags = cls.tags.includes(val) ? cls.tags.filter((x) => x !== val) : [...cls.tags, val];
-            saveState();
-            renderTemplates();
-          }
+          const cid = btn.dataset.clsTag;
+          const val = btn.dataset.tagVal;
+          const cls = state.classes.find((c) => c.id === cid);
+          if (!cls) return;
+          cls.tags = cls.tags || [];
+          const isNowActive = !cls.tags.includes(val);
+          cls.tags = isNowActive ? [...cls.tags, val] : cls.tags.filter((x) => x !== val);
+          btn.textContent = `${isNowActive ? "✓ " : "+ "}${val}`;
+          btn.className = `px-2.5 py-1 rounded-full text-xs font-semibold border transition ${isNowActive ? "bg-amber-100 text-amber-900 border-amber-400" : "bg-slate-50 text-slate-500 border-slate-200 hover:bg-slate-100"}`;
+          saveStateDebounced(350, document.getElementById(`cls-status-${cid}`));
         });
       });
 
-      classWrap.querySelectorAll("[data-cls-memo]").forEach((inp) => {
-        inp.addEventListener("input", () => {
-          const cls = state.classes.find((c) => c.id === inp.dataset.clsMemo);
-          if (cls) {
-            cls.memo = inp.value;
-            saveState();
-          }
-        });
+      // 単元名・次回一言メモのIME安全自動保存
+      classWrap.querySelectorAll('[data-autosave="class-unit"], [data-autosave="class-memo"]').forEach((el) => {
+        el.addEventListener("input", () => triggerAutosaveField(el, false));
+        el.addEventListener("blur", () => triggerAutosaveField(el, true));
       });
 
+      // 音声入力（直接textareaへ追記＆保存、再描画しない）
       classWrap.querySelectorAll("[data-cls-voice]").forEach((btn) => {
         btn.addEventListener("click", () => {
-          const cls = state.classes.find((c) => c.id === btn.dataset.clsVoice);
-          if (!cls) return;
+          const cid = btn.dataset.clsVoice;
+          const memoEl = classWrap.querySelector(`textarea[data-class-id="${cid}"]`);
+          if (!memoEl) return;
           startVoiceInput((text) => {
-            cls.memo = cls.memo ? `${cls.memo} ${text}` : text;
-            saveState();
-            renderTemplates();
+            memoEl.value = memoEl.value ? `${memoEl.value} ${text}` : text;
+            triggerAutosaveField(memoEl, true);
           });
         });
       });
 
+      // この準備をタスクに追加
       classWrap.querySelectorAll("[data-cls-to-task]").forEach((btn) => {
         btn.addEventListener("click", () => {
           const cls = state.classes.find((c) => c.id === btn.dataset.clsToTask);
           if (!cls) return;
-          const tagText = (cls.tags || []).length ? ` [${cls.tags.join("・")}]` : "";
-          const memoText = cls.memo ? `：${cls.memo}` : "";
-          state.tasks.unshift({
+          const unitPart = cls.unit ? `【${cls.unit}】` : "";
+          const tagPart = (cls.tags || []).length ? `[${cls.tags.join("・")}] ` : "";
+          state.tasks.push({
             id: uid(),
-            title: `${cls.name}（${cls.subject}）授業準備${tagText}${memoText}`,
-            category: "focus",
+            title: `${cls.name} ${unitPart}授業準備`,
+            category: "prep",
             date: getTodayStr(),
+            memo: `${tagPart}${cls.memo || ""}`.trim(),
             bookmark: "",
             steps: [],
-            photo: "",
+            photos: [],
             completed: false
           });
-          saveState();
+          if (!state.currentFocusId) {
+            state.currentFocusId = getActiveTasks()[0]?.id || null;
+          }
+          saveStateDebounced();
           renderTasks();
-          showToast(`${cls.name}の準備をタスクに追加しました`);
+          showToast(`${cls.name}の授業準備をタスクに追加しました`);
         });
       });
 
+      // クラス削除
       classWrap.querySelectorAll("[data-del-cls]").forEach((btn) => {
         btn.addEventListener("click", () => {
           state.classes = state.classes.filter((c) => c.id !== btn.dataset.delCls);
-          saveState();
+          saveStateDebounced();
           renderTemplates();
           showToast("クラスを削除しました");
         });
       });
 
-      // タブ②：業務セット（一括追加）
+      // サブタブ2：業務セット
       const setsWrap = document.getElementById("task-sets-container");
       setsWrap.innerHTML = state.taskSets.map((s) => `
         <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm flex flex-col justify-between gap-4">
@@ -1335,8 +1940,8 @@
             </ul>
           </div>
           <button type="button" data-apply-set="${escapeHtml(s.id)}"
-            class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm transition">
-            このセットを一括でタスクに追加
+            class="w-full py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm transition">
+            このセットをタスクに追加
           </button>
         </div>
       `).join("");
@@ -1350,24 +1955,28 @@
             state.tasks.push({
               id: uid(),
               title: `【${setObj.name}】${itemText}`,
-              category: "focus",
+              category: "prep",
               date: targetDate,
+              memo: "",
               bookmark: "",
               steps: [],
-              photo: "",
+              photos: [],
               completed: false
             });
           });
-          saveState();
-          renderTasks();
-          showToast(`「${setObj.name}」の${setObj.items.length}件を追加しました`);
+          if (!state.currentFocusId) {
+            state.currentFocusId = getActiveTasks()[0]?.id || null;
+          }
+          saveStateDebounced();
+          renderAll();
+          showToast(`「${setObj.name}」の${setObj.items.length}件をタスクに追加しました`);
         });
       });
 
       setsWrap.querySelectorAll("[data-del-set]").forEach((btn) => {
         btn.addEventListener("click", () => {
           state.taskSets = state.taskSets.filter((x) => x.id !== btn.dataset.delSet);
-          saveState();
+          saveStateDebounced();
           renderTemplates();
           showToast("業務セットを削除しました");
         });
@@ -1375,7 +1984,7 @@
     }
 
     // =========================================================================
-    // 5. 振り返りログの描画
+    // 5. ふりかえり（活動ログ）
     // =========================================================================
     function renderReview() {
       const todayStr = getTodayStr();
@@ -1384,45 +1993,49 @@
       const todayLogs = state.completedLogs.filter((l) => l.date === todayStr);
       const weekLogs = state.completedLogs.filter((l) => l.date >= monStr);
 
+      document.getElementById("review-today-badge").textContent = `今日の達成：${todayLogs.length}件`;
       document.getElementById("stat-today-total").textContent = todayLogs.length;
-      document.getElementById("stat-today-urgent").textContent = todayLogs.filter((l) => l.category === "urgent").length;
-      document.getElementById("stat-today-focus").textContent = todayLogs.filter((l) => l.category !== "urgent").length;
+      document.getElementById("stat-today-planned").textContent = todayLogs.filter((l) => normalizeCategory(l.category) !== "interrupt").length;
+      document.getElementById("stat-today-interrupt").textContent = todayLogs.filter((l) => normalizeCategory(l.category) === "interrupt").length;
       document.getElementById("stat-week-total").textContent = weekLogs.length;
 
-      // ひとこと振り返り欄
+      // ひとこと振り返り欄（フォーカス中は値を上書きしない）
       const datePicker = document.getElementById("reflection-date-picker");
       if (!datePicker.value) datePicker.value = todayStr;
       const refInput = document.getElementById("daily-reflection-input");
       if (document.activeElement !== refInput) {
-        refInput.value = (state.reflections && state.reflections[datePicker.value]) || "";
+        refInput.value = state.reflections[datePicker.value] || "";
       }
 
-      // 絞り込みログ表示
       let filtered = state.completedLogs;
       if (logFilter === "today") filtered = todayLogs;
       else if (logFilter === "week") filtered = weekLogs;
 
       const listEl = document.getElementById("review-log-list");
       if (!filtered.length) {
-        listEl.innerHTML = `<div class="p-6 text-center text-sm text-slate-400">まだ完了ログがありません</div>`;
+        listEl.innerHTML = `<div class="p-6 text-center text-sm text-slate-400">まだ完了したタスクはありません</div>`;
         return;
       }
 
-      listEl.innerHTML = filtered.map((l) => `
-        <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200">
-          <div class="flex items-center gap-2.5 min-w-0">
-            <span class="text-xs font-bold px-2 py-0.5 rounded-full shrink-0 ${l.category === "urgent" ? "bg-orange-100 text-orange-800" : "bg-blue-100 text-blue-800"}">
-              ${l.category === "urgent" ? "⚡ 割り込み" : "🎯 じっくり"}
-            </span>
-            <span class="text-sm font-medium text-slate-800 truncate">${escapeHtml(l.title)}</span>
+      listEl.innerHTML = filtered.map((l) => {
+        const meta = getCategoryMeta(l.category);
+        return `
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full shrink-0 ${meta.badge}">${escapeHtml(meta.short)}</span>
+                <span class="text-sm font-bold text-slate-800 truncate">${escapeHtml(l.title)}</span>
+              </div>
+              <span class="text-xs text-slate-400 shrink-0">${escapeHtml(l.date)} ${escapeHtml(l.time || "")}</span>
+            </div>
+            ${l.memo ? `<div class="text-xs text-slate-600 pl-1">📝 ${escapeHtml(l.memo)}</div>` : ""}
           </div>
-          <span class="text-xs text-slate-400 shrink-0">${escapeHtml(l.date)} ${escapeHtml(l.time || "")}</span>
-        </div>
-      `).join("");
+        `;
+      }).join("");
     }
 
     // =========================================================================
-    // モーダル・共通イベントの初期化
+    // 共通イベント・モーダル初期化
     // =========================================================================
     function openPhotoModal(src) {
       document.getElementById("modal-photo-img").src = src;
@@ -1435,142 +2048,200 @@
       });
     });
 
-    // ナビゲーション
     document.querySelectorAll(".nav-btn-pc, .nav-btn-sp").forEach((btn) => {
       btn.addEventListener("click", () => switchTab(btn.dataset.tab));
     });
 
-    // 割り込み発生フロー
-    document.getElementById("btn-open-interrupt").addEventListener("click", () => {
-      const current = state.tasks.find((t) => t.id === state.currentFocusId && !t.completed);
-      document.getElementById("interrupt-bookmark-input").value = current ? (current.bookmark || "") : "";
-      document.getElementById("interrupt-title-input").value = "";
-      document.getElementById("modal-interrupt").classList.remove("hidden");
-      document.getElementById("interrupt-title-input").focus();
-    });
+    // タブ1：しおりメモ（1秒自動保存）
+    const focusShioriInput = document.getElementById("focus-shiori-input");
+    focusShioriInput.addEventListener("input", () => triggerAutosaveField(focusShioriInput, false));
+    focusShioriInput.addEventListener("blur", () => triggerAutosaveField(focusShioriInput, true));
 
-    document.getElementById("btn-confirm-interrupt").addEventListener("click", () => {
-      const title = document.getElementById("interrupt-title-input").value.trim();
-      if (!title) {
-        showToast("割り込みの内容を入力してください");
-        return;
-      }
-      const bm = document.getElementById("interrupt-bookmark-input").value.trim();
-      const current = state.tasks.find((t) => t.id === state.currentFocusId && !t.completed);
-      if (current) {
-        current.bookmark = bm;
-        state.pausedFocusId = current.id;
-      }
-      const newTask = {
-        id: uid(),
-        title,
-        category: "urgent",
-        date: getTodayStr(),
-        bookmark: "",
-        steps: [],
-        photo: "",
-        completed: false
-      };
-      state.tasks.unshift(newTask);
-      state.currentFocusId = newTask.id;
-      document.getElementById("modal-interrupt").classList.add("hidden");
-      saveState();
-      renderAll();
-      showToast("割り込み対応へ切り替えました");
-    });
-
-    document.getElementById("btn-resume-paused").addEventListener("click", () => {
-      if (state.pausedFocusId) {
-        state.currentFocusId = state.pausedFocusId;
-        state.pausedFocusId = null;
-        saveState();
-        renderAll();
-        showToast("元の作業に戻りました");
-      }
-    });
-
-    // タスク追加（3秒キャッチ）
-    document.getElementById("quick-task-date").value = getTodayStr();
-    document.getElementById("set-target-date").value = getTodayStr();
-
-    document.querySelectorAll(".cat-select-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        quickCategory = btn.dataset.cat;
-        document.querySelectorAll(".cat-select-btn").forEach((b) => {
-          const active = b.dataset.cat === quickCategory;
-          if (b.dataset.cat === "urgent") {
-            b.className = `cat-select-btn flex-1 min-w-[140px] py-2.5 px-3 rounded-xl border-2 font-bold text-sm transition ${active ? "border-orange-500 bg-orange-50 text-orange-800" : "border-slate-200 bg-white text-slate-600"}`;
-          } else {
-            b.className = `cat-select-btn flex-1 min-w-[140px] py-2.5 px-3 rounded-xl border-2 font-bold text-sm transition ${active ? "border-blue-500 bg-blue-50 text-blue-800" : "border-slate-200 bg-white text-slate-600"}`;
-          }
-        });
+    document.getElementById("btn-voice-shiori").addEventListener("click", () => {
+      startVoiceInput((text) => {
+        focusShioriInput.value = focusShioriInput.value ? `${focusShioriInput.value} ${text}` : text;
+        triggerAutosaveField(focusShioriInput, true);
       });
     });
 
-    document.getElementById("btn-voice-task").addEventListener("click", () => {
+    // タブ1：突発対応クイック追加
+    document.getElementById("btn-voice-quick-interrupt").addEventListener("click", () => {
       startVoiceInput((text) => {
-        const inp = document.getElementById("quick-task-title");
+        const inp = document.getElementById("quick-interrupt-input");
         inp.value = inp.value ? `${inp.value} ${text}` : text;
       });
     });
 
-    document.getElementById("quick-task-photo").addEventListener("change", async (e) => {
+    function addQuickInterrupt(insertAtTop) {
+      const inp = document.getElementById("quick-interrupt-input");
+      const title = inp.value.trim();
+      if (!title) {
+        showToast("突発対応の内容を入力してください");
+        return;
+      }
+      const newTask = {
+        id: uid(),
+        title,
+        category: "interrupt",
+        date: getTodayStr(),
+        memo: "",
+        bookmark: "",
+        steps: [],
+        photos: [],
+        completed: false
+      };
+      if (insertAtTop) {
+        state.tasks.unshift(newTask);
+        state.currentFocusId = newTask.id;
+        showToast("⚡ 最優先（今やること）に割り込み追加しました");
+      } else {
+        state.tasks.push(newTask);
+        if (!state.currentFocusId) state.currentFocusId = getActiveTasks()[0]?.id || null;
+        showToast("📋 リストの後ろに追加しました");
+      }
+      inp.value = "";
+      saveStateDebounced();
+      renderAll();
+    }
+
+    document.getElementById("btn-interrupt-top").addEventListener("click", () => addQuickInterrupt(true));
+    document.getElementById("btn-interrupt-back").addEventListener("click", () => addQuickInterrupt(false));
+
+    // タブ2：タスク新規追加フォーム
+    document.getElementById("new-task-date").value = getTodayStr();
+    document.getElementById("set-target-date").value = getTodayStr();
+
+    document.getElementById("btn-voice-new-task").addEventListener("click", () => {
+      startVoiceInput((text) => {
+        const inp = document.getElementById("new-task-title");
+        inp.value = inp.value ? `${inp.value} ${text}` : text;
+      });
+    });
+
+    document.getElementById("new-task-photo").addEventListener("change", async (e) => {
       const file = e.target.files[0];
       if (!file) return;
       try {
-        pendingPhotoBase64 = await compressImage(file);
-        document.getElementById("quick-photo-preview").src = pendingPhotoBase64;
-        document.getElementById("quick-photo-preview-wrap").classList.remove("hidden");
-        document.getElementById("quick-photo-preview-wrap").classList.add("flex");
+        pendingNewPhoto = await compressImage(file);
+        document.getElementById("new-photo-preview").src = pendingNewPhoto;
+        const wrap = document.getElementById("new-photo-preview-wrap");
+        wrap.classList.remove("hidden");
+        wrap.classList.add("flex");
       } catch {
         showToast("画像の読み込みに失敗しました");
       }
     });
 
-    document.getElementById("btn-clear-photo").addEventListener("click", () => {
-      pendingPhotoBase64 = "";
-      document.getElementById("quick-task-photo").value = "";
-      document.getElementById("quick-photo-preview-wrap").classList.add("hidden");
-      document.getElementById("quick-photo-preview-wrap").classList.remove("flex");
+    document.getElementById("btn-clear-new-photo").addEventListener("click", () => {
+      pendingNewPhoto = "";
+      document.getElementById("new-task-photo").value = "";
+      document.getElementById("new-photo-preview-wrap").classList.add("hidden");
     });
 
     document.getElementById("btn-add-task").addEventListener("click", () => {
-      const titleInp = document.getElementById("quick-task-title");
+      const titleInp = document.getElementById("new-task-title");
       const title = titleInp.value.trim();
       if (!title) {
         showToast("タスク内容を入力してください");
         return;
       }
-      state.tasks.unshift({
+      const cat = document.getElementById("new-task-cat").value || "prep";
+      const dateVal = document.getElementById("new-task-date").value || "";
+      const memoInp = document.getElementById("new-task-memo");
+      const memoVal = memoInp.value.trim();
+
+      state.tasks.push({
         id: uid(),
         title,
-        category: quickCategory,
-        date: document.getElementById("quick-task-date").value || getTodayStr(),
-        bookmark: "",
+        category: cat,
+        date: dateVal,
+        memo: memoVal,
+        bookmark: memoVal,
         steps: [],
-        photo: pendingPhotoBase64,
+        photos: pendingNewPhoto ? [pendingNewPhoto] : [],
         completed: false
       });
+
+      if (!state.currentFocusId) {
+        state.currentFocusId = getActiveTasks()[0]?.id || null;
+      }
+
       titleInp.value = "";
-      pendingPhotoBase64 = "";
-      document.getElementById("quick-task-photo").value = "";
-      document.getElementById("quick-photo-preview-wrap").classList.add("hidden");
-      saveState();
+      memoInp.value = "";
+      pendingNewPhoto = "";
+      document.getElementById("new-task-photo").value = "";
+      document.getElementById("new-photo-preview-wrap").classList.add("hidden");
+
+      saveStateDebounced();
       renderAll();
       showToast("タスクを追加しました");
+    });
+
+    // カテゴリフィルタ切り替え
+    document.querySelectorAll(".task-filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        taskFilter = btn.dataset.taskFilter;
+        document.querySelectorAll(".task-filter-btn").forEach((b) => {
+          b.className = b.dataset.taskFilter === taskFilter
+            ? "task-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-teal-600 text-white shadow-sm transition"
+            : "task-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition";
+        });
+        renderTasks();
+      });
+    });
+
+    // 完了済みタスク折りたたみ切り替え
+    document.getElementById("btn-toggle-completed").addEventListener("click", () => {
+      showCompletedTasks = !showCompletedTasks;
+      renderTasks();
+    });
+
+    // タスク編集モーダル保存＆日付クイックボタン
+    document.getElementById("btn-edit-date-today").addEventListener("click", () => {
+      document.getElementById("edit-task-date").value = getTodayStr();
+    });
+    document.getElementById("btn-edit-date-tomorrow").addEventListener("click", () => {
+      document.getElementById("edit-task-date").value = getTomorrowStr();
+    });
+    document.getElementById("btn-edit-date-clear").addEventListener("click", () => {
+      document.getElementById("edit-task-date").value = "";
+    });
+
+    document.getElementById("btn-save-edit-task").addEventListener("click", () => {
+      const id = document.getElementById("edit-task-id").value;
+      const task = state.tasks.find((t) => t.id === id);
+      if (!task) return;
+
+      const newTitle = document.getElementById("edit-task-title").value.trim();
+      if (!newTitle) {
+        showToast("タスク内容を入力してください");
+        return;
+      }
+
+      task.title = newTitle;
+      task.category = document.getElementById("edit-task-cat").value;
+      task.date = document.getElementById("edit-task-date").value;
+      const newMemo = document.getElementById("edit-task-memo").value.trim();
+      task.memo = newMemo;
+      task.bookmark = newMemo;
+
+      document.getElementById("modal-edit-task").classList.add("hidden");
+      saveStateDebounced();
+      renderAll();
+      showToast("タスクを更新しました");
     });
 
     // カレンダー操作
     document.getElementById("cal-tab-2w").addEventListener("click", () => {
       calendarMode = "2w";
-      document.getElementById("cal-tab-2w").className = "px-4 py-1.5 rounded-lg text-sm font-bold bg-white text-blue-700 shadow-sm transition";
+      document.getElementById("cal-tab-2w").className = "px-4 py-1.5 rounded-lg text-sm font-bold bg-white text-teal-700 shadow-sm transition";
       document.getElementById("cal-tab-month").className = "px-4 py-1.5 rounded-lg text-sm font-bold text-slate-600 transition";
       renderCalendar();
     });
 
     document.getElementById("cal-tab-month").addEventListener("click", () => {
       calendarMode = "month";
-      document.getElementById("cal-tab-month").className = "px-4 py-1.5 rounded-lg text-sm font-bold bg-white text-blue-700 shadow-sm transition";
+      document.getElementById("cal-tab-month").className = "px-4 py-1.5 rounded-lg text-sm font-bold bg-white text-teal-700 shadow-sm transition";
       document.getElementById("cal-tab-2w").className = "px-4 py-1.5 rounded-lg text-sm font-bold text-slate-600 transition";
       renderCalendar();
     });
@@ -1589,41 +2260,58 @@
 
     document.getElementById("cal-today").addEventListener("click", () => {
       calendarAnchorDate = new Date();
+      selectedCalDate = getTodayStr();
       renderCalendar();
+    });
+
+    document.getElementById("btn-cal-quick-add").addEventListener("click", () => {
+      document.getElementById("cal-modal-date-label").textContent = selectedCalDate;
+      document.getElementById("cal-modal-title").value = "";
+      document.getElementById("cal-modal-memo").value = "";
+      document.getElementById("modal-cal-add").classList.remove("hidden");
+      document.getElementById("cal-modal-title").focus();
     });
 
     document.getElementById("btn-cal-modal-save").addEventListener("click", () => {
       const title = document.getElementById("cal-modal-title").value.trim();
-      if (!title) return;
-      state.tasks.unshift({
+      if (!title) {
+        showToast("タスク内容を入力してください");
+        return;
+      }
+      const memo = document.getElementById("cal-modal-memo").value.trim();
+      state.tasks.push({
         id: uid(),
         title,
         category: document.getElementById("cal-modal-cat").value,
-        date: calModalTargetDate,
-        bookmark: "",
+        date: selectedCalDate,
+        memo,
+        bookmark: memo,
         steps: [],
-        photo: "",
+        photos: [],
         completed: false
       });
+      if (!state.currentFocusId) {
+        state.currentFocusId = getActiveTasks()[0]?.id || null;
+      }
       document.getElementById("modal-cal-add").classList.add("hidden");
-      saveState();
+      saveStateDebounced();
       renderAll();
-      showToast(`${calModalTargetDate} に予定を追加しました`);
+      showToast(`${selectedCalDate} にタスクを追加しました`);
     });
 
-    // テンプレートサブタブ切替・追加
+    // テンプレートサブタブ切替・モーダル
     document.getElementById("tpl-tab-classes").addEventListener("click", () => {
       document.getElementById("tpl-panel-classes").classList.remove("hidden");
       document.getElementById("tpl-panel-sets").classList.add("hidden");
-      document.getElementById("tpl-tab-classes").className = "px-4 py-1.5 rounded-lg text-sm font-bold bg-white text-blue-700 shadow-sm transition";
-      document.getElementById("tpl-tab-sets").className = "px-4 py-1.5 rounded-lg text-sm font-bold text-slate-600 transition";
+      document.getElementById("tpl-tab-classes").className = "px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-white text-teal-700 shadow-sm transition";
+      document.getElementById("tpl-tab-sets").className = "px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-slate-600 transition";
     });
 
     document.getElementById("tpl-tab-sets").addEventListener("click", () => {
       document.getElementById("tpl-panel-sets").classList.remove("hidden");
       document.getElementById("tpl-panel-classes").classList.add("hidden");
-      document.getElementById("tpl-tab-sets").className = "px-4 py-1.5 rounded-lg text-sm font-bold bg-white text-blue-700 shadow-sm transition";
-      document.getElementById("tpl-tab-classes").className = "px-4 py-1.5 rounded-lg text-sm font-bold text-slate-600 transition";
+      document.getElementById("tpl-tab-sets").className = "px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-white text-teal-700 shadow-sm transition";
+      document.getElementById("tpl-tab-classes").className = "px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-slate-600 transition";
     });
 
     document.getElementById("btn-open-add-class").addEventListener("click", () => {
@@ -1636,9 +2324,9 @@
       const name = document.getElementById("new-class-name").value.trim();
       const subject = document.getElementById("new-class-subject").value.trim() || "技術・家庭";
       if (!name) return;
-      state.classes.push({ id: uid(), name, subject, stage: "①導入・説明", tags: [], memo: "" });
+      state.classes.push({ id: uid(), name, subject, unit: "", stage: "① 導入", tags: [], memo: "" });
       document.getElementById("modal-add-class").classList.add("hidden");
-      saveState();
+      saveStateDebounced();
       renderTemplates();
       showToast(`${name} を追加しました`);
     });
@@ -1658,37 +2346,35 @@
       }
       state.taskSets.push({ id: uid(), name, items });
       document.getElementById("modal-add-set").classList.add("hidden");
-      saveState();
+      saveStateDebounced();
       renderTemplates();
       showToast("業務セットを作成しました");
     });
 
-    // 振り返りログ操作
-    document.getElementById("reflection-date-picker").addEventListener("change", () => renderReview());
-    document.getElementById("daily-reflection-input").addEventListener("input", (e) => {
+    // ふりかえりログ（IME安全自動保存）
+    const reflectionInput = document.getElementById("daily-reflection-input");
+    reflectionInput.addEventListener("input", () => triggerAutosaveField(reflectionInput, false));
+    reflectionInput.addEventListener("blur", () => triggerAutosaveField(reflectionInput, true));
+
+    document.getElementById("reflection-date-picker").addEventListener("change", () => {
       const ds = document.getElementById("reflection-date-picker").value || getTodayStr();
-      state.reflections = state.reflections || {};
-      state.reflections[ds] = e.target.value;
-      saveState();
+      reflectionInput.value = state.reflections[ds] || "";
+      document.getElementById("reflection-save-status").textContent = "";
     });
 
     document.getElementById("btn-voice-reflection").addEventListener("click", () => {
       startVoiceInput((text) => {
-        const inp = document.getElementById("daily-reflection-input");
-        const ds = document.getElementById("reflection-date-picker").value || getTodayStr();
-        inp.value = inp.value ? `${inp.value}\n${text}` : text;
-        state.reflections = state.reflections || {};
-        state.reflections[ds] = inp.value;
-        saveState();
+        reflectionInput.value = reflectionInput.value ? `${reflectionInput.value}\n${text}` : text;
+        triggerAutosaveField(reflectionInput, true);
       });
     });
 
     document.querySelectorAll(".log-filter-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
-        logFilter = btn.dataset.filter;
+        logFilter = btn.dataset.logFilter;
         document.querySelectorAll(".log-filter-btn").forEach((b) => {
-          b.className = b.dataset.filter === logFilter
-            ? "log-filter-btn px-3 py-1 rounded-lg text-xs font-bold bg-white text-blue-700 shadow-sm"
+          b.className = b.dataset.logFilter === logFilter
+            ? "log-filter-btn px-3 py-1 rounded-lg text-xs font-bold bg-white text-teal-700 shadow-sm"
             : "log-filter-btn px-3 py-1 rounded-lg text-xs font-bold text-slate-600";
         });
         renderReview();
@@ -1696,7 +2382,7 @@
     });
 
     // =========================================================================
-    // 認証・Firestore同期の開始
+    // 認証・Firestoreリアルタイム同期（自己エコー無視＋入力保護＋既存データ互換）
     // =========================================================================
     function enterApp(userLabel) {
       document.getElementById("auth-screen").classList.add("hidden");
@@ -1723,7 +2409,7 @@
       errEl.classList.add("hidden");
 
       if (!isFirebaseConfigured || !auth) {
-        errEl.textContent = "firebaseConfig が未設定です。コード内の設定を書き換えるか、下の「デモモードで試す」をご利用ください。";
+        errEl.textContent = "firebaseConfig が未設定です。コード下部の設定を書き換えるか、「デモモードで試す」をご利用ください。";
         errEl.classList.remove("hidden");
         return;
       }
@@ -1740,9 +2426,14 @@
 
     document.getElementById("demo-mode-btn").addEventListener("click", () => {
       isDemoMode = true;
-      state = createDefaultState();
-      setSyncStatus("デモモード（端末内のみ）", false);
-      enterApp("デモユーザー");
+      try {
+        const saved = localStorage.getItem(DEMO_STORAGE_KEY);
+        state = saved ? normalizeState(JSON.parse(saved)) : createDefaultState();
+      } catch {
+        state = createDefaultState();
+      }
+      setSyncStatus("オフライン/デモ（ローカル保存）", "muted");
+      enterApp("デモモード");
       showToast("デモモードで起動しました");
     });
 
@@ -1761,24 +2452,55 @@
           currentUser = user;
           isDemoMode = false;
           enterApp(user.email || "ログイン中");
-          setSyncStatus("クラウド読み込み中...", false);
+          setSyncStatus("クラウド読み込み中...", "warn");
 
-          const ref = doc(db, "users", user.uid, "appData", "main");
-          unsubscribeSnapshot = onSnapshot(ref, (snap) => {
-            if (snap.exists() && snap.data().payload) {
+          const stateRef = doc(db, "users", user.uid, "appData", "state");
+          unsubscribeSnapshot = onSnapshot(stateRef, async (snap) => {
+            // 1. ローカル書き込み反映中のスナップショットは無視
+            if (snap.metadata.hasPendingWrites) return;
+
+            if (!snap.exists()) {
+              // 互換確認：万が一 appData/main にデータがある場合は引き継ぐ
               try {
-                state = JSON.parse(snap.data().payload);
+                const legacyRef = doc(db, "users", user.uid, "appData", "main");
+                const legacySnap = await getDoc(legacyRef);
+                if (legacySnap.exists()) {
+                  state = normalizeState(legacySnap.data());
+                  executeSave();
+                  renderAll();
+                  return;
+                }
               } catch (e) {
-                console.error("Parse error:", e);
+                console.warn("Legacy check skipped:", e);
               }
-            } else {
-              saveState();
+              executeSave();
+              return;
             }
-            setSyncStatus("クラウド同期済み ✓", true);
-            renderAll();
+
+            const data = snap.data();
+            // 2. 自分自身の端末からの保存エコーは絶対に再描画しない
+            if (data.updatedBy === CLIENT_ID) {
+              setSyncStatus("同期済み ✓", "ok");
+              return;
+            }
+
+            try {
+              state = normalizeState(data);
+              // 3. 他端末からの更新でも、入力中・IME変換中・モーダル操作中は再描画を保留
+              if (isUserTypingNow() || isAnyModalOpen()) {
+                pendingRemoteRender = true;
+                setSyncStatus("他端末の更新あり（入力後に反映）", "warn");
+              } else {
+                pendingRemoteRender = false;
+                setSyncStatus("同期済み ✓", "ok");
+                renderAll();
+              }
+            } catch (err) {
+              console.error("Snapshot parse error:", err);
+            }
           }, (err) => {
             console.error("Snapshot error:", err);
-            setSyncStatus("同期エラー", false);
+            setSyncStatus("同期エラー", "err");
           });
         } else if (!isDemoMode) {
           leaveApp();
